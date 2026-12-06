@@ -61,7 +61,7 @@
         <item translatable="false">@string/key_page_up</item>
         <item translatable="false">@string/key_page_down</item>
         <item translatable="false">@string/go_to_line_hotkey</item>
-        <item translatable="false">@string/go_to_cursor_hotkey</item>
+        <item translatable="false">@string/jump_to_cursor</item>
         <item translatable="false">@string/key_tab</item>
         <item translatable="false">@string/em_space</item>
         <item translatable="false">@string/zero_width_space</item>

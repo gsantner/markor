@@ -1165,7 +1165,7 @@ public abstract class ActionButtonBase {
                 ActionButtonBase.moveLineSelectionBy1(_hlEditor, true);
             } else if (callbackPayload.equals(getResString(R.string.move_text_one_line_down))) {
                 ActionButtonBase.moveLineSelectionBy1(_hlEditor, false);
-            } else if (callbackPayload.equals(getResString(R.string.go_to_cursor_hotkey))) {
+            } else if (callbackPayload.equals(getResString(R.string.jump_to_cursor))) {
                 goToCursor();
             } else if (callbackPayload.equals(getResString(R.string.duplicate_hotkey))) {
                 duplicate(false);
