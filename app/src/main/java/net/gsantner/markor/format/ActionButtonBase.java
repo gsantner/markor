@@ -214,7 +214,7 @@ public abstract class ActionButtonBase {
                 new ActionItem(R.string.abid_common_open_link_browser, R.drawable.ic_open_in_browser_black_24dp, R.string.open_link),
                 new ActionItem(R.string.abid_common_change_case, R.drawable.ic_format_text_case_black_24dp, R.string.text_case),
                 // View mode
-                new ActionItem(R.string.abid_common_web_jump_top_bottom, R.drawable.ic_vertical_align_center_black_24dp, R.string.jump).setDisplayMode(ActionItem.DisplayMode.VIEW),
+                new ActionItem(R.string.abid_common_web_jump_top_bottom, R.drawable.ic_vertical_align_center_black_24dp, R.string.jump_to_bottom).setDisplayMode(ActionItem.DisplayMode.VIEW),
                 new ActionItem(R.string.abid_common_view_file_in_other_app, R.drawable.ic_baseline_open_in_new_24, R.string.open_with).setDisplayMode(ActionItem.DisplayMode.VIEW),
                 new ActionItem(R.string.abid_common_rotate_screen, R.drawable.ic_rotate_left_black_24dp, R.string.rotate).setDisplayMode(ActionItem.DisplayMode.ANY)
         );
