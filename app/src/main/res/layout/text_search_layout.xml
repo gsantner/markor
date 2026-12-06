@@ -28,9 +28,9 @@
                 android:layout_width="40dp"
                 android:layout_height="match_parent"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/toggle_replace"
+                android:contentDescription="@string/toggle_find_replace"
                 android:padding="8dp"
-                android:tooltipText="@string/toggle_replace"
+                android:tooltipText="@string/toggle_find_replace"
                 app:srcCompat="@drawable/ic_arrow_right_s_line_24dp" />
 
             <ImageButton
