@@ -51,6 +51,13 @@ public class DocumentActivity extends MarkorBaseActivity {
 
         final Intent intent = DocumentActivity.normalizeIntent(rawIntent, activity);
         final File file = (File) intent.getSerializableExtra(Document.EXTRA_FILE);
+
+        // No file (e.g. share into launcher) - let DocumentActivity handle the intent itself
+        if (file == null) {
+            activity.startActivity(intent.setClass(activity, DocumentActivity.class));
+            return;
+        }
+
         final Integer lineNumber = intent.hasExtra(Document.EXTRA_FILE_LINE_NUMBER) ? intent.getIntExtra(Document.EXTRA_FILE_LINE_NUMBER, -1) : null;
         final Boolean doPreview = intent.hasExtra(Document.EXTRA_DO_PREVIEW) ? intent.getBooleanExtra(Document.EXTRA_DO_PREVIEW, false) : null;
         launch(activity, file, doPreview, lineNumber);
