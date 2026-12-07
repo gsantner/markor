@@ -60,6 +60,8 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="last_modified_witharg">آخر تعديل: %s</string>
     <string name="last_modified">آخر تعديل</string>
     <string name="select_this_folder">اختر هذا المجلد</string>
+    <string name="show_dotfiles">إظهار الملفات المخفية</string>
+    <string name="hide_dotfiles">إخفاء الملفات المخفية</string>
     <string name="select">اختيار</string>
     <string name="select_all">تحديد الكل</string>
     <string name="create">إنشاء</string>
