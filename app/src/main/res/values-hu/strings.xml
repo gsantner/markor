@@ -60,6 +60,8 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="last_modified_witharg">Utoljára módosítva: %s</string>
     <string name="last_modified">Utoljára módosítva</string>
     <string name="select_this_folder">Mappa választása</string>
+    <string name="show_dotfiles">Ponttal kezdődő fájlok mutatása</string>
+    <string name="hide_dotfiles">Ponttal kezdődő fájlok elrejtése</string>
     <string name="select">Kiválaszt</string>
     <string name="select_all">Összes kijelölése</string>
     <string name="create">Létrehozás</string>
