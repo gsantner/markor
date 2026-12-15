@@ -10,9 +10,9 @@
 package net.gsantner.markor.frontend;
 
 import android.app.Activity;
-import android.content.res.ColorStateList;
 import android.content.Context;
 import android.content.DialogInterface;
+import android.content.res.ColorStateList;
 import android.text.Editable;
 import android.view.View;
 import android.view.Window;
@@ -512,7 +512,6 @@ public class AttachLinkOrFileDialog {
                             setFields.callback(currentFolder);
                             if (_dopt != null) {
                                 _dopt.dialogInterface.dismiss();
-                                ;
                             }
                         }
                     };
