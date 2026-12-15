@@ -269,9 +269,15 @@ public class AttachLinkOrFileDialog {
 
         // use <> links to properly deal with space characters in paths
         if (path.contains(" ")) {
+            // check for and add "<" and ">" separately to be more robust against allready
+            // (partially?) escaped inputs
             if (!path.startsWith("<")) {
                 path = "<" + path;
             }
+            // the string may end on an escaped > "\>" which is allowed according to commomnark *1
+            // and is not used for closing the opened "<", so we need to add a closing ">" in that
+            // case even though the string does end with a ">"
+            // *1: https://spec.commonmark.org/0.31.2/#link-destination
             if (!path.endsWith(">") || path.endsWith("\\>")) {
                 path = path + ">";
             }
