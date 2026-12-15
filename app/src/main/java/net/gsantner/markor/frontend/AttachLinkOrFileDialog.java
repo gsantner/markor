@@ -265,11 +265,17 @@ public class AttachLinkOrFileDialog {
     private static String formatLink(String title, String path, final int textFormatId, final InsertType action) {
         title = title.trim().replace("|", "/");
 
-        path = path.trim()
-                // Workaround for parser - cannot deal with spaces and have other entities problems
-                .replace(" ", "%20")
-                // Disable space encoding for Jekyll
-                .replace("{{%20site.baseurl%20}}", "{{ site.baseurl }}");
+        path = path.trim();
+
+        // use <> links to properly deal with space characters in paths
+        if (path.contains(" ")) {
+            if (!path.startsWith("<")) {
+                path = "<" + path;
+            }
+            if (!path.endsWith(">") || path.endsWith("\\>")) {
+                path = path + ">";
+            }
+        }
 
         String newText = getTemplateForAction(action, textFormatId)
                 .replace("%TITLE%", title)
