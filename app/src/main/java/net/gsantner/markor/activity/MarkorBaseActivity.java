@@ -66,7 +66,7 @@ public abstract class MarkorBaseActivity extends GsActivityBase<AppSettings, Mar
         if (toolbar != null) {
             toolbar.setBackgroundColor(backgroundColor);
             final boolean lightText = _cu.shouldColorOnTopBeLight(backgroundColor);
-            final int foreground = _cu.rcolor(this, lightText ? R.color.dark__primary_text : R.color.light__primary_text);
+            final int foreground = _cu.getBarForegroundColor(this);
             toolbar.setTitleTextColor(foreground);
             toolbar.setSubtitleTextColor(_cu.rcolor(this, lightText ? R.color.dark__secondary_text : R.color.light__secondary_text));
             if (toolbar.getNavigationIcon() != null) {

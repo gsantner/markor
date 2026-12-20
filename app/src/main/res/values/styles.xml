@@ -69,7 +69,6 @@
     </style>
 
     <style name="LightBarOverlay" parent="">
-        <item name="colorOnPrimary">@color/light__primary_text</item>
         <item name="actionBarTheme">@style/ThemeOverlay.AppCompat.Light</item>
     </style>
 

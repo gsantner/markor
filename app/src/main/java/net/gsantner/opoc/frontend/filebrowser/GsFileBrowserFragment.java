@@ -284,8 +284,8 @@ public class GsFileBrowserFragment extends GsFragmentBase<GsSharedPreferencesPro
 
             final MenuItem sortItem = _fragmentMenu.findItem(R.id.action_sort);
             if (sortItem != null) {
-                final @ColorInt int titleColor = _cu.rcolor(getContext(), _dopt.titleTextColor);
-                _cu.tintDrawable(sortItem.getIcon(), _dopt.sortOrder.isFolderLocal ? GsFileBrowserListAdapter.FAVOURITE_COLOR : titleColor);
+                final @ColorInt int iconColor = _dopt.sortOrder.isFolderLocal ? GsFileBrowserListAdapter.FAVOURITE_COLOR : _cu.getBarForegroundColor(getActivity());
+                _cu.tintDrawable(sortItem.getIcon(), iconColor);
             }
         }
 
