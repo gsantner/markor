@@ -156,11 +156,6 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
     }
 
     @Override
-    public Integer getNewNavigationBarColor() {
-        return _appSettings.getConfiguredBarBackgroundColor();
-    }
-
-    @Override
     public void onSaveInstanceState(@NonNull final Bundle outState) {
         super.onSaveInstanceState(outState);
 

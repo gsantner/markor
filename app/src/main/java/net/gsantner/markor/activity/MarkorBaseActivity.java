@@ -1,6 +1,5 @@
 package net.gsantner.markor.activity;
 
-import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.KeyEvent;
@@ -45,11 +44,6 @@ public abstract class MarkorBaseActivity extends GsActivityBase<AppSettings, Mar
     }
 
     @Override
-    public Integer getNewNavigationBarColor() {
-        return Color.BLACK;
-    }
-
-    @Override
     public Integer getNewActivityBackgroundColor() {
         return _appSettings.getUiBackgroundColor();
     }
@@ -78,6 +72,7 @@ public abstract class MarkorBaseActivity extends GsActivityBase<AppSettings, Mar
         }
 
         _cu.setStatusbarColor(this, backgroundColor);
+        _cu.setActivityNavigationBarBackgroundColor(this, backgroundColor);
     }
 
     @Override
