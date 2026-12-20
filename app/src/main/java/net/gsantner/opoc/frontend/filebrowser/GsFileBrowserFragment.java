@@ -84,6 +84,7 @@ public class GsFileBrowserFragment extends GsFragmentBase<GsSharedPreferencesPro
     //########################
 
     private RecyclerView _recyclerList;
+    private DividerItemDecoration _divider;
     private SwipeRefreshLayout _swipe;
     private TextView _emptyHint;
 
@@ -119,7 +120,7 @@ public class GsFileBrowserFragment extends GsFragmentBase<GsSharedPreferencesPro
         }
         setDialogOptions(((FilesystemFragmentOptionsListener) activity).getFilesystemFragmentOptions(_dopt));
 
-        addDivider(activity, _recyclerList, _dopt.showDividers);
+        _divider = addDivider(activity, _recyclerList, _dopt.showDividers);
 
         _filesystemViewerAdapter = new GsFileBrowserListAdapter(_dopt, activity);
         _recyclerList.setAdapter(_filesystemViewerAdapter);
@@ -343,6 +344,13 @@ public class GsFileBrowserFragment extends GsFragmentBase<GsSharedPreferencesPro
         _dopt.listener.onFsViewerConfig(_dopt);
         final File folder = getCurrentFolder();
         final Activity activity = getActivity();
+        final boolean showDividers = _appSettings.isFileBrowserDividerEnabled();
+        if (showDividers && _divider == null) {
+            _divider = addDivider(activity, _recyclerList, true);
+        } else if (!showDividers && _divider != null) {
+            _recyclerList.removeItemDecoration(_divider);
+            _divider = null;
+        }
         if (_reloadRequiredOnResume && isVisible() && folder != null && activity != null) {
             reloadCurrentFolder();
         }
@@ -353,7 +361,7 @@ public class GsFileBrowserFragment extends GsFragmentBase<GsSharedPreferencesPro
     public void onCreateOptionsMenu(Menu menu, MenuInflater inflater) {
         super.onCreateOptionsMenu(menu, inflater);
         inflater.inflate(R.menu.filesystem__menu, menu);
-        _cu.tintMenuItems(menu, true, _cu.rcolor(getContext(), _dopt.titleTextColor));
+        _cu.tintMenuItems(menu, true, _cu.getBarForegroundColor(requireActivity()));
         _cu.setSubMenuIconsVisibility(menu, true);
 
         List<Pair<File, String>> sdcardFolders = _cu.getAppDataPublicDirs(getContext(), false, true, true);
@@ -700,28 +708,29 @@ public class GsFileBrowserFragment extends GsFragmentBase<GsSharedPreferencesPro
         return new MarkorContextUtils(context);
     }
 
-    public static void addDivider(final Activity activity, final RecyclerView recyclerView, final boolean showDividers) {
+    public static DividerItemDecoration addDivider(final Activity activity, final RecyclerView recyclerView, final boolean showDividers) {
         if (recyclerView == null || activity == null) {
-            return;
+            return null;
         }
 
         if (!showDividers) {
-            return;
+            return null;
         }
 
         final LinearLayoutManager lam = (LinearLayoutManager) recyclerView.getLayoutManager();
 
         if (lam == null) {
-            return;
+            return null;
         }
 
         final DividerItemDecoration dividerItemDecoration = new DividerItemDecoration(activity, lam.getOrientation());
         final @ColorInt int dividerColor = ContextCompat.getColor(activity, R.color.divider);
         final Drawable dividerDrawable = dividerItemDecoration.getDrawable();
         if (dividerDrawable == null) {
-            return;
+            return null;
         }
         dividerDrawable.setTint(dividerColor);
         recyclerView.addItemDecoration(dividerItemDecoration);
+        return dividerItemDecoration;
     }
 }

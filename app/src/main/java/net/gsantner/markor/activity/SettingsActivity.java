@@ -17,10 +17,10 @@ import android.os.Bundle;
 import android.text.TextUtils;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.StringRes;
 import androidx.appcompat.widget.Toolbar;
 import androidx.fragment.app.FragmentManager;
-import androidx.fragment.app.FragmentTransaction;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.PreferenceScreen;
@@ -32,7 +32,6 @@ import net.gsantner.markor.frontend.MarkorDialogFactory;
 import net.gsantner.markor.frontend.filebrowser.MarkorFileBrowserFactory;
 import net.gsantner.markor.model.AppSettings;
 import net.gsantner.markor.util.BackupUtils;
-import net.gsantner.markor.util.MarkorContextUtils;
 import net.gsantner.markor.widget.TodoWidgetProvider;
 import net.gsantner.opoc.frontend.base.GsActivityBase;
 import net.gsantner.opoc.frontend.base.GsPreferenceFragmentBase;
@@ -57,45 +56,22 @@ public class SettingsActivity extends MarkorBaseActivity {
 
     public static int activityRetVal = RESULT.NOCHANGE;
 
-    protected Toolbar toolbar;
-
     @Override
-    public void onCreate(Bundle b) {
-        // Must be applied before setContentView
-        super.onCreate(b);
-
-        // Load UI
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
         setContentView(R.layout.settings__activity);
-        toolbar = findViewById(R.id.toolbar);
+        final Toolbar toolbar = findViewById(R.id.toolbar);
 
-        // Custom code
         GsFontPreferenceCompat.additionalyCheckedFolder = new File(_appSettings.getNotebookDirectory(), ".app/fonts");
         toolbar.setTitle(R.string.settings);
-        setSupportActionBar(findViewById(R.id.toolbar));
-        toolbar.setNavigationIcon(_cu.tintDrawable(this, R.drawable.ic_arrow_back_white_24dp, _cu.getBarForegroundColor(this)));
-        toolbar.setNavigationOnClickListener(view -> SettingsActivity.this.onBackPressed());
-        showFragment(SettingsFragmentMaster.TAG, false);
-    }
-
-    protected void showFragment(String tag, boolean addToBackStack) {
-        String toolbarTitle = getString(R.string.settings);
-        GsPreferenceFragmentBase prefFrag = (GsPreferenceFragmentBase) getSupportFragmentManager().findFragmentByTag(tag);
-        if (prefFrag == null) {
-            switch (tag) {
-                case SettingsFragmentMaster.TAG:
-                default: {
-                    prefFrag = new SettingsFragmentMaster();
-                    toolbarTitle = prefFrag.getTitleOrDefault(toolbarTitle);
-                    break;
-                }
-            }
+        setSupportActionBar(toolbar);
+        toolbar.setNavigationIcon(R.drawable.ic_arrow_back_white_24dp);
+        toolbar.setNavigationOnClickListener(view -> onBackPressed());
+        if (savedInstanceState == null) {
+            getSupportFragmentManager().beginTransaction()
+                    .add(R.id.settings__activity__fragment_placeholder, new SettingsFragmentMaster(), SettingsFragmentMaster.TAG)
+                    .commit();
         }
-        toolbar.setTitle(toolbarTitle);
-        FragmentTransaction t = getSupportFragmentManager().beginTransaction();
-        if (addToBackStack) {
-            t.addToBackStack(tag);
-        }
-        t.replace(R.id.settings__activity__fragment_placeholder, prefFrag, tag).commit();
     }
 
     @Override
@@ -121,8 +97,8 @@ public class SettingsActivity extends MarkorBaseActivity {
             super.onPreferenceScreenChanged(preferenceFragmentCompat, preferenceScreen);
             final CharSequence title = preferenceScreen.getTitle();
             final Activity activity = getActivity();
-            if (activity instanceof GsActivityBase && !TextUtils.isEmpty(title)) {
-                ((GsActivityBase<?, ?>) activity).setToolbarText(title);
+            if (activity instanceof GsActivityBase) {
+                ((GsActivityBase<?, ?>) activity).setToolbarText(TextUtils.isEmpty(title) ? getString(R.string.settings) : title);
             }
         }
     }
@@ -139,6 +115,23 @@ public class SettingsActivity extends MarkorBaseActivity {
 
     public static class SettingsFragmentMaster extends MarkorSettingsFragment {
         public static final String TAG = "SettingsFragmentMaster";
+        private static final String APPEARANCE = "appearance_screen";
+
+        @Override
+        protected void afterOnCreate(Bundle savedInstanceState, Context context) {
+            if (savedInstanceState != null && savedInstanceState.getBoolean(APPEARANCE)) {
+                final PreferenceScreen appearance = findPreference(APPEARANCE);
+                if (appearance != null) {
+                    onPreferenceStartScreen(this, appearance);
+                }
+            }
+        }
+
+        @Override
+        public void onSaveInstanceState(@NonNull Bundle outState) {
+            super.onSaveInstanceState(outState);
+            outState.putBoolean(APPEARANCE, APPEARANCE.equals(getPreferenceScreen().getKey()));
+        }
 
         @Override
         public int getPreferenceResourceForInflation() {
@@ -202,8 +195,8 @@ public class SettingsActivity extends MarkorBaseActivity {
         @Override
         protected void onPreferenceChanged(final SharedPreferences prefs, final String key) {
             super.onPreferenceChanged(prefs, key);
-            final Context context = getContext();
-            if (context == null) {
+            final SettingsActivity activity = (SettingsActivity) getActivity();
+            if (activity == null) {
                 return;
             }
 
@@ -212,21 +205,15 @@ public class SettingsActivity extends MarkorBaseActivity {
                 _appSettings.setRecreateMainRequired(true);
             } else if (eq(key, R.string.pref_key__app_theme)) {
                 _appSettings.applyAppTheme();
-                _appSettings.setRecreateMainRequired(true);
-                if (getActivity() != null) {
-                    getActivity().recreate();
-                }
+                activity.applyActivityBackgroundColor();
+                activity.applyActivityBarBackgroundColors();
             } else if (eq(key, R.string.pref_key__theming_hide_system_statusbar)) {
-                activityRetVal = RESULT.RESTART_REQ;
-                _appSettings.setRecreateMainRequired(true);
+                activity.applyStatusBarVisibility();
             } else if (eq(key, R.string.pref_key__ui_flat_top_bottom_bars)) {
-                _appSettings.setRecreateMainRequired(true);
-                requireActivity().recreate();
-            } else if (eq(key, R.string.pref_key__file_browser_show_dividers)) {
-                _appSettings.setRecreateMainRequired(true);
+                activity.applyActivityBarBackgroundColors();
             } else if (eq(key, R.string.pref_key__is_launcher_for_special_files_enabled)) {
                 boolean extraLaunchersEnabled = prefs.getBoolean(key, false);
-                new MarkorContextUtils(getActivity()).applySpecialLaunchersVisibility(getActivity(), extraLaunchersEnabled);
+                activity._cu.applySpecialLaunchersVisibility(activity, extraLaunchersEnabled);
             } else if (eq(key, R.string.pref_key__file_description_format)) {
                 try {
                     new SimpleDateFormat(prefs.getString(key, ""), Locale.getDefault());
@@ -236,9 +223,9 @@ public class SettingsActivity extends MarkorBaseActivity {
                 }
             } else if (eq(key, R.string.pref_key__share_into_format)) {
                 try {
-                    Toast.makeText(context, GsContextUtils.instance.formatDateTime(context, prefs.getString(key, ""), System.currentTimeMillis()), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(activity, GsContextUtils.instance.formatDateTime(activity, prefs.getString(key, ""), System.currentTimeMillis()), Toast.LENGTH_SHORT).show();
                 } catch (IllegalArgumentException e) {
-                    Toast.makeText(context, e.getLocalizedMessage() + "\n\n" + getString(R.string.loading_default_value), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(activity, e.getLocalizedMessage() + "\n\n" + getString(R.string.loading_default_value), Toast.LENGTH_SHORT).show();
                 }
             } else if (eq(key, R.string.pref_key__notebook_directory, R.string.pref_key__quicknote_filepath, R.string.pref_key__todo_filepath)) {
                 WrMarkorWidgetProvider.updateLauncherWidgets();
@@ -328,43 +315,36 @@ public class SettingsActivity extends MarkorBaseActivity {
                 case R.string.pref_key__basic_color_scheme_markor: {
                     _appSettings.setEditorBasicColor(true, R.color.dark__primary_text, R.color.dark__background);
                     _appSettings.setEditorBasicColor(false, R.color.light__primary_text, R.color.light__background);
-                    _appSettings.setRecreateMainRequired(true);
                     break;
                 }
                 case R.string.pref_key__basic_color_scheme_blackorwhite: {
                     _appSettings.setEditorBasicColor(true, R.color.white, R.color.black);
                     _appSettings.setEditorBasicColor(false, R.color.black, R.color.white);
-                    _appSettings.setRecreateMainRequired(true);
                     break;
                 }
                 case R.string.pref_key__basic_color_scheme_solarized: {
                     _appSettings.setEditorBasicColor(true, R.color.solarized_fg, R.color.solarized_bg_dark);
                     _appSettings.setEditorBasicColor(false, R.color.solarized_fg, R.color.solarized_bg_light);
-                    _appSettings.setRecreateMainRequired(true);
                     break;
                 }
                 case R.string.pref_key__basic_color_scheme_gruvbox: {
                     _appSettings.setEditorBasicColor(true, R.color.gruvbox_fg_dark, R.color.gruvbox_bg_dark);
                     _appSettings.setEditorBasicColor(false, R.color.gruvbox_fg_light, R.color.gruvbox_bg_light);
-                    _appSettings.setRecreateMainRequired(true);
                     break;
                 }
                 case R.string.pref_key__basic_color_scheme_nord: {
                     _appSettings.setEditorBasicColor(true, R.color.nord_fg_dark, R.color.nord_bg_dark);
                     _appSettings.setEditorBasicColor(false, R.color.nord_fg_light, R.color.nord_bg_light);
-                    _appSettings.setRecreateMainRequired(true);
                     break;
                 }
                 case R.string.pref_key__basic_color_scheme_greenscale: {
                     _appSettings.setEditorBasicColor(true, R.color.green_dark, R.color.black);
                     _appSettings.setEditorBasicColor(false, R.color.green_light, R.color.white);
-                    _appSettings.setRecreateMainRequired(true);
                     break;
                 }
                 case R.string.pref_key__basic_color_scheme_sepia: {
                     _appSettings.setEditorBasicColor(true, R.color.sepia_bg_light__fg_dark, R.color.sepia_fg_light__bg_dark);
                     _appSettings.setEditorBasicColor(false, R.color.sepia_fg_light__bg_dark, R.color.sepia_bg_light__fg_dark);
-                    _appSettings.setRecreateMainRequired(true);
                     break;
                 }
                 case R.string.pref_key__plaintext__reorder_actions:
@@ -390,10 +370,6 @@ public class SettingsActivity extends MarkorBaseActivity {
                 }
             }
 
-            if (key.startsWith("pref_key__editor_basic_color_scheme") && !key.contains("_fg_") && !key.contains("_bg_")) {
-                _appSettings.setRecreateMainRequired(true);
-                doUpdatePreferences();
-            }
             return null;
         }
 

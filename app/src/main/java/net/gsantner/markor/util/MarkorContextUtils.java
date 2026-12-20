@@ -23,7 +23,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
-import com.google.android.material.color.MaterialColors;
 
 import net.gsantner.markor.R;
 import net.gsantner.markor.activity.openeditor.OpenEditorQuickNoteActivity;
@@ -51,7 +50,8 @@ public class MarkorContextUtils extends GsContextUtils {
 
     @ColorInt
     public int getBarForegroundColor(final Context context) {
-        return MaterialColors.getColor(context, R.attr.colorOnPrimary, rcolor(context, R.color.dark__primary_text));
+        final int background = AppSettings.get(context).getConfiguredBarBackgroundColor();
+        return rcolor(context, shouldColorOnTopBeLight(background) ? R.color.dark__primary_text : R.color.light__primary_text);
     }
 
     public <T extends GsContextUtils> T applySpecialLaunchersVisibility(final Context context, boolean extraLaunchersEnabled) {

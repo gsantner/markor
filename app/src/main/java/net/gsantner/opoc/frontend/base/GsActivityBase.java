@@ -40,7 +40,6 @@ public abstract class GsActivityBase<AS extends GsSharedPreferencesPropertyBacke
     protected CU _cu;
     private int m_initialToolbarHeight = 0;
 
-    private final GsCallback.a0 m_setActivityBackgroundColor = () -> GsContextUtils.instance.setActivityBackgroundColor(GsActivityBase.this, getNewActivityBackgroundColor());
     private final GsCallback.a0 m_setActivityNavigationBarColor = () -> GsContextUtils.instance.setActivityNavigationBarBackgroundColor(GsActivityBase.this, getNewNavigationBarColor());
 
     @Override
@@ -58,7 +57,6 @@ public abstract class GsActivityBase<AS extends GsSharedPreferencesPropertyBacke
         _appSettings = createAppSettingsInstance();
         _cu = createContextUtilsInstance();
 
-        m_setActivityBackgroundColor.callback();
         m_setActivityNavigationBarColor.callback();
 
         // Set secure flag / disallow screenshots
@@ -95,7 +93,7 @@ public abstract class GsActivityBase<AS extends GsSharedPreferencesPropertyBacke
     @Override
     protected void onResume() {
         super.onResume();
-        m_setActivityBackgroundColor.callback();
+        applyActivityBackgroundColor();
         m_setActivityNavigationBarColor.callback();
 
         // Setup the call to toolbar click events
@@ -150,6 +148,10 @@ public abstract class GsActivityBase<AS extends GsSharedPreferencesPropertyBacke
     @ColorInt
     public Integer getNewActivityBackgroundColor() {
         return null;
+    }
+
+    protected void applyActivityBackgroundColor() {
+        _cu.setActivityBackgroundColor(this, getNewActivityBackgroundColor());
     }
 
     public Boolean isFlagSecure() {

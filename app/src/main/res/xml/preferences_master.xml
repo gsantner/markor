@@ -113,6 +113,7 @@
     <!-- Appearance screen -->
     <PreferenceScreen
         android:icon="@drawable/ic_palette_black_24dp"
+        android:key="appearance_screen"
         android:summary="@string/theme"
         android:title="@string/appearance">
 

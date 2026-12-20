@@ -193,10 +193,7 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         _hlEditor.setLineSpacing(0, _appSettings.getEditorLineSpacing());
         _hlEditor.setTextSize(TypedValue.COMPLEX_UNIT_SP, _appSettings.getDocumentFontSize(_document.path));
         _hlEditor.setTypeface(GsFontPreferenceCompat.typeface(getContext(), _appSettings.getFontFamily(), Typeface.NORMAL));
-        final int editorBackgroundColor = _appSettings.getEditorBackgroundColor();
-        _hlEditor.setBackgroundColor(editorBackgroundColor);
-        _editorHolder.setBackgroundColor(editorBackgroundColor);
-        _hlEditor.setTextColor(_appSettings.getEditorForegroundColor());
+        applyEditorColors();
         _hlEditor.setGravity(_appSettings.isEditorStartEditingInCenter() ? Gravity.CENTER : Gravity.NO_GRAVITY);
         _hlEditor.setHighlightingEnabled(_appSettings.getDocumentHighlightState(_document.path, _hlEditor.getText()));
         _hlEditor.setAutoFormatEnabled(_appSettings.getDocumentAutoFormatEnabled(_document.path));
@@ -309,6 +306,7 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
 
     @Override
     public void onResume() {
+        applyEditorColors();
         if (_webView != null) {
             _webView.onResume();
         }
@@ -317,6 +315,13 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
             _editTextUndoRedoHelper.setTextView(_hlEditor);
         }
         super.onResume();
+    }
+
+    private void applyEditorColors() {
+        final int background = _appSettings.getEditorBackgroundColor();
+        _hlEditor.setBackgroundColor(background);
+        _editorHolder.setBackgroundColor(background);
+        _hlEditor.setTextColor(_appSettings.getEditorForegroundColor());
     }
 
     @Override

@@ -266,6 +266,7 @@ public abstract class GsPreferenceFragmentBase<AS extends GsSharedPreferencesPro
                 SharedPreferences preferences = _appSettings.getContext().getSharedPreferences(tprefname, Context.MODE_PRIVATE);
                 _appSettings.unregisterPreferenceChangedListener(preferences, this);
             }
+            _registeredPrefs.clear();
         }
     }
 
@@ -275,8 +276,6 @@ public abstract class GsPreferenceFragmentBase<AS extends GsSharedPreferencesPro
         super.onResume();
         _appSettings = getAppSettings(getActivity());
         _cu = GsContextUtils.instance;
-        updatePreferenceChangedListeners(true);
-        doUpdatePreferences(); // Invoked later
         onPreferenceScreenChangedPriv(this, getPreferenceScreen());
     }
 
@@ -334,19 +333,15 @@ public abstract class GsPreferenceFragmentBase<AS extends GsSharedPreferencesPro
         return this;
     }
 
-    @Override
-    public void onStop() {
-        _prefScreenBackstack.clear();
-        super.onStop();
-    }
-
     @Deprecated
     @Override
     public boolean onPreferenceStartScreen(PreferenceFragmentCompat preferenceFragmentCompat, PreferenceScreen preferenceScreen) {
         _prefScreenBackstack.add(getPreferenceScreen());
         preferenceFragmentCompat.setPreferenceScreen(preferenceScreen);
         tintPreferenceIcons();
-        onPreferenceScreenChangedPriv(preferenceFragmentCompat, preferenceScreen);
+        if (getView() != null) {
+            onPreferenceScreenChangedPriv(preferenceFragmentCompat, preferenceScreen);
+        }
         return true;
     }
 

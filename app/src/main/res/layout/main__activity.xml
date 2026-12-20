@@ -32,7 +32,6 @@
             android:layout_height="?attr/actionBarSize"
             android:background="?attr/colorPrimary"
             android:theme="?attr/actionBarTheme"
-            app:subtitleTextColor="?android:attr/textColorSecondary"
             app:title="@string/app_name">
 
         </androidx.appcompat.widget.Toolbar>
@@ -67,8 +66,6 @@
         android:layout_height="wrap_content"
         android:background="@color/primary"
         app:itemBackground="@color/primary"
-        app:itemIconTint="@drawable/bottomnav_color_selector"
-        app:itemTextColor="@drawable/bottomnav_color_selector"
         app:itemIconSize="@dimen/main_bottom_bar_icon_size"
         app:labelVisibilityMode="labeled"
         app:layout_constraintBottom_toBottomOf="parent"
