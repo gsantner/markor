@@ -70,7 +70,6 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
     private MoreFragment _more;
     private FloatingActionButton _fab;
 
-    private MarkorContextUtils _cu;
     private File _quickSwitchPrevFolder = null;
     private File _startFolder = null, _showFile = null;
 
@@ -86,7 +85,6 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
         } catch (Exception ignored) {
         }
 
-        _cu = new MarkorContextUtils(this);
         setContentView(R.layout.main__activity);
         _bottomNav = findViewById(R.id.bottom_navigation_bar);
         _viewPager = findViewById(R.id.main__view_pager_container);
@@ -281,7 +279,7 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
         getMenuInflater().inflate(R.menu.main__menu, menu);
         menu.findItem(R.id.action_settings).setVisible(_appSettings.isShowSettingsOptionInMainToolbar());
 
-        _cu.tintMenuItems(menu, true, _cu.rcolor(this, R.color.dark__primary_text));
+        _cu.tintMenuItems(menu, true, _cu.getBarForegroundColor(this));
         _cu.setSubMenuIconsVisibility(menu, true);
         return true;
     }

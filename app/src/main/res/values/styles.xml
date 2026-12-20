@@ -28,6 +28,8 @@
         <item name="android:actionModeBackground">@color/dark__background</item>
         <item name="actionModeBackground">@color/dark__background</item>
         <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/dark__primary_text</item>
+        <item name="actionBarTheme">@style/LightTextToolbarOverlay</item>
         <item name="colorAccent">@color/accent</item>
         <item name="android:windowBackground">@color/background</item>
         <item name="dialogCornerRadius">@dimen/dialog_corner_radius</item>
@@ -66,7 +68,10 @@
         <item name="android:textColorSecondary">@color/dark__secondary_text</item>
     </style>
 
-    <style name="AppTheme.Light.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
+    <style name="LightBarOverlay" parent="">
+        <item name="colorOnPrimary">@color/light__primary_text</item>
+        <item name="actionBarTheme">@style/ThemeOverlay.AppCompat.Light</item>
+    </style>
 
     <!-- reduced spacing -->
     <style name="LessSpaceActionButtonStyle" parent="Widget.AppCompat.ActionButton">

@@ -30,7 +30,6 @@ public class PlaintextTextConverter extends TextConverterBase {
     private static final String HTML100_BODY_PRE_BEGIN = "<pre style='white-space: pre-wrap;font-family: " + TOKEN_FONT + "' >";
     private static final String HTML101_BODY_PRE_END = "</pre>";
     private static final List<String> EXT_TEXT = Arrays.asList(".txt", ".taskpaper", ".org", ".ldg", ".ledger", ".m3u", ".m3u8", ".svg", ".lrc", ".fen", ".srt");
-    private static final List<String> EXT_HTML = Arrays.asList(".html", ".htm");
     private static final List<String> EXT_CODE_HL = Arrays.asList(".py", ".cpp", ".h", ".c", ".js", ".mjs", ".css", ".cs", ".kt", ".lua", ".perl", ".java", ".qml", ".diff", ".php", ".r", ".patch", ".rs", ".swift", ".ts", ".mm", ".go", ".sh", ".rb", ".tex", ".xml", ".xlf");
     private static final List<String> EXT = new ArrayList<>();
 
@@ -61,9 +60,8 @@ public class PlaintextTextConverter extends TextConverterBase {
         ///////////////////////////////////////////
         // Convert
         ///////////////////////////////////////////
-        if (EXT_HTML.contains(extWithDot)) {
-            // HTML: Display it
-            converted += markup;
+        if (EXT_HTML.contains(extWithDot.toLowerCase(Locale.ROOT))) {
+            converted = markup;
         } else if (extWithDot.matches(EmbedBinaryTextConverter.EXT_MATCHES_M3U_PLAYLIST) || extWithDot.matches(EmbedBinaryTextConverter.EXT_IMAGE_TEXTUAL)) {
             // Playlist: Load in Embed-Binary view-mode
             return FormatRegistry.CONVERTER_EMBEDBINARY.convertMarkup(markup, context, lightMode, lineNum, file);

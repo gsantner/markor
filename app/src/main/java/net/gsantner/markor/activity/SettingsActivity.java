@@ -72,7 +72,7 @@ public class SettingsActivity extends MarkorBaseActivity {
         GsFontPreferenceCompat.additionalyCheckedFolder = new File(_appSettings.getNotebookDirectory(), ".app/fonts");
         toolbar.setTitle(R.string.settings);
         setSupportActionBar(findViewById(R.id.toolbar));
-        toolbar.setNavigationIcon(getResources().getDrawable(R.drawable.ic_arrow_back_white_24dp));
+        toolbar.setNavigationIcon(_cu.tintDrawable(this, R.drawable.ic_arrow_back_white_24dp, _cu.getBarForegroundColor(this)));
         toolbar.setNavigationOnClickListener(view -> SettingsActivity.this.onBackPressed());
         showFragment(SettingsFragmentMaster.TAG, false);
     }
@@ -220,10 +220,8 @@ public class SettingsActivity extends MarkorBaseActivity {
                 activityRetVal = RESULT.RESTART_REQ;
                 _appSettings.setRecreateMainRequired(true);
             } else if (eq(key, R.string.pref_key__ui_flat_top_bottom_bars)) {
-                final Activity activity = getActivity();
-                if (activity instanceof MarkorBaseActivity) {
-                    ((MarkorBaseActivity) activity).applyActivityBarBackgroundColors();
-                }
+                _appSettings.setRecreateMainRequired(true);
+                requireActivity().recreate();
             } else if (eq(key, R.string.pref_key__file_browser_show_dividers)) {
                 _appSettings.setRecreateMainRequired(true);
             } else if (eq(key, R.string.pref_key__is_launcher_for_special_files_enabled)) {

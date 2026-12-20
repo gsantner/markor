@@ -22,6 +22,9 @@ public abstract class MarkorBaseActivity extends GsActivityBase<AppSettings, Mar
         super.onCreate(savedInstanceState);
 
         _appSettings.applyAppTheme();
+        if (!_cu.shouldColorOnTopBeLight(_appSettings.getConfiguredBarBackgroundColor())) {
+            getTheme().applyStyle(R.style.LightBarOverlay, true);
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
             getWindow().setEnterTransition(null);
             getWindow().setExitTransition(null);

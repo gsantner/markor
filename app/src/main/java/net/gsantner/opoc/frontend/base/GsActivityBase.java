@@ -37,7 +37,7 @@ public abstract class GsActivityBase<AS extends GsSharedPreferencesPropertyBacke
     protected final AtomicBoolean _activityFirstTimeVisible = new AtomicBoolean(true);
     protected AS _appSettings;
     protected Bundle _savedInstanceState;
-    protected GsContextUtils _cu;
+    protected CU _cu;
     private int m_initialToolbarHeight = 0;
 
     private final GsCallback.a0 m_setActivityBackgroundColor = () -> GsContextUtils.instance.setActivityBackgroundColor(GsActivityBase.this, getNewActivityBackgroundColor());
