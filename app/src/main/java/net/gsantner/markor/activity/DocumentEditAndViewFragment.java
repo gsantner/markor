@@ -44,6 +44,8 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SearchView;
 import androidx.fragment.app.FragmentActivity;
+import androidx.webkit.WebSettingsCompat;
+import androidx.webkit.WebViewFeature;
 
 import com.google.android.material.snackbar.Snackbar;
 
@@ -1156,8 +1158,13 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
     }
 
     public void updateViewModeText() {
-        if (_webView == null) {
+        final Activity activity = getActivity();
+        if (_webView == null || activity == null) {
             return;
+        }
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)) {
+            final boolean darkenHtml = !_nextConvertToPrintMode && _format.getConverter().rendersHtmlDocument(_document.file) && _cu.isDarkModeEnabled(activity);
+            WebSettingsCompat.setAlgorithmicDarkeningAllowed(_webView.getSettings(), darkenHtml);
         }
         // Don't let text to view mode crash app
         try {

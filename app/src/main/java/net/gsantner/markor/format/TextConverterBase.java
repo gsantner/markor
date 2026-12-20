@@ -24,9 +24,7 @@ import net.gsantner.opoc.util.GsContextUtils;
 import net.gsantner.opoc.util.GsFileUtils;
 
 import java.io.File;
-import java.util.Arrays;
 import java.util.Date;
-import java.util.List;
 import java.util.Locale;
 
 import other.de.stanetz.jpencconverter.JavaPasswordbasedCryption;
@@ -58,7 +56,6 @@ public abstract class TextConverterBase {
     protected static final String TOKEN_POST_LANG = "{{ post.lang }}";
     protected static final String TOKEN_FILEURI_VIEWED_FILE = "{{ app.fileuri_viewed_file }}";
 
-    protected static final List<String> EXT_HTML = Arrays.asList(".html", ".htm");
     protected static final String HTML_DOCTYPE = "<!DOCTYPE html>";
     protected static final String HTML001_HEAD_WITH_BASESTYLE = "<html lang='" + TOKEN_POST_LANG + "'><head><meta charset='UTF-8'>" + CSS_S + "html,body{padding:4px 8px 4px 8px;font-family:'" + TOKEN_FONT + "';}h1,h2,h3,h4,h5,h6{font-family:'sans-serif-condensed';}a{color: " + TOKEN_LINK_COLOR + ";text-decoration:underline;}img{height:auto;max-width:100%;max-height: 90vh;margin:auto;}" + CSS_E;
     protected static final String HTML002_HEAD_WITH_STYLE_LIGHT = CSS_S + "html,body{color:#303030;}blockquote{color:#73747d;}" + CSS_E;
@@ -141,19 +138,23 @@ public abstract class TextConverterBase {
      */
     public abstract String convertMarkup(String markup, Context context, boolean lightMode, boolean lineNum, File file);
 
+    public boolean rendersHtmlDocument(File file) {
+        return false;
+    }
+
     protected String putContentIntoTemplate(Context context, String content, boolean isExportInLightMode, File file, String onLoadJs, String head) {
         final AppSettings as = AppSettings.get(context);
         final String contentLower = content.toLowerCase();
-        final String extension = file == null ? "" : GsFileUtils.getFilenameExtension(file);
-        final boolean htmlDocument = EXT_HTML.contains(extension.toLowerCase(Locale.ROOT));
+        final boolean htmlDocument = rendersHtmlDocument(file);
         final boolean darkTheme = !isExportInLightMode && !htmlDocument && GsContextUtils.instance.isDarkModeEnabled(context);
-        String html = HTML_DOCTYPE + HTML001_HEAD_WITH_BASESTYLE.replace(TOKEN_POST_LANG, Locale.getDefault().getLanguage()) + (darkTheme ? HTML002_HEAD_WITH_STYLE_DARK : HTML002_HEAD_WITH_STYLE_LIGHT);
+        String html = HTML_DOCTYPE + HTML001_HEAD_WITH_BASESTYLE.replace(TOKEN_POST_LANG, Locale.getDefault().getLanguage());
         if (isExportInLightMode) {
-            html = html.replace("html,body{color:#303030;}", "html,body{color: black !important; background-color: white !important;}");
-        }
-        if (htmlDocument) {
-            // A page may specify only its text color. Give it the browser's default canvas.
-            html += CSS_S + "html{background:white;}" + CSS_E;
+            html += HTML002_HEAD_WITH_STYLE_LIGHT.replace("html,body{color:#303030;}", "html,body{color: black !important; background-color: white !important;}");
+        } else if (htmlDocument) {
+            // A transparent WebView needs a canvas for pages that specify only their text color.
+            html += CSS_S + "html{background:white;background:Canvas;}" + CSS_E;
+        } else {
+            html += darkTheme ? HTML002_HEAD_WITH_STYLE_DARK : HTML002_HEAD_WITH_STYLE_LIGHT;
         }
         html += HTML004_HEAD_META_VIEWPORT_MOBILE + CSS_TABLE_STYLE + CSS_CLASS_FLOAT + CSS_BUTTON_STYLE_MATERIAL + CSS_BUTTON_STYLE_EMOJIBTN + CSS_CLASS_STICKY;
         final boolean isRtl = as.getDocumentRtlEnabled(file != null ? GsFileUtils.getPath(file) : null);
@@ -190,14 +191,14 @@ public abstract class TextConverterBase {
 
         // Replace tokens
         html = html
-                .replace(TOKEN_BW_INVERSE_OF_THEME, darkTheme ? "white" : "black")
+                .replace(TOKEN_BW_INVERSE_OF_THEME, htmlDocument && !isExportInLightMode ? "currentColor" : (darkTheme ? "white" : "black"))
                 .replace(TOKEN_BW_INVERSE_OF_THEME_HEADER_UNDERLINE, darkTheme ? "#eaecef" : "#696969")
                 .replace(TOKEN_COLOR_GREY_OF_THEME, darkTheme ? "#393939" : GsTextUtils.colorToHexString(ContextCompat.getColor(context, R.color.lighter_grey)))
                 .replace(TOKEN_LINK_COLOR, as.getViewModeLinkColor())
                 .replace(TOKEN_ACCENT_COLOR, GsTextUtils.colorToHexString(ContextCompat.getColor(context, R.color.accent)))
                 .replace(TOKEN_TEXT_DIRECTION, isRtl ? "right" : "left")
                 .replace(TOKEN_FONT, font)
-                .replace(TOKEN_TEXT_CONVERTER_CSS_CLASS, "format-" + getClass().getSimpleName().toLowerCase().replace("textconverter", "").replace("converter", "") + (file == null ? "" : " fileext-" + extension.replace(".", "")))
+                .replace(TOKEN_TEXT_CONVERTER_CSS_CLASS, "format-" + getClass().getSimpleName().toLowerCase().replace("textconverter", "").replace("converter", "") + (file == null ? "" : " fileext-" + GsFileUtils.getFilenameExtension(file).replace(".", "")))
                 .replace(TOKEN_POST_TODAY_DATE, DateFormat.getDateFormat(context).format(new Date()))
                 .replace(TOKEN_FILEURI_VIEWED_FILE, (file == null ? "" : Uri.fromFile(file.getAbsoluteFile()).toString().replace("'", "\\'").replace("\"", "\\\"")));
 
