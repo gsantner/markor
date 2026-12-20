@@ -436,6 +436,7 @@ public abstract class GsPreferenceFragmentBase<AS extends GsSharedPreferencesPro
             PreferenceScreen screen = _prefScreenBackstack.remove(_prefScreenBackstack.size() - 1);
             if (screen != null) {
                 setPreferenceScreen(screen);
+                tintPreferenceIcons();
                 onPreferenceScreenChangedPriv(this, screen);
             }
         }
