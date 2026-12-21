@@ -101,6 +101,7 @@ dependencies {
     implementation 'androidx.legacy:legacy-support-v4:1.0.0'
     implementation 'androidx.recyclerview:recyclerview:1.4.0'
     implementation 'androidx.preference:preference:1.2.1'
+    implementation 'androidx.webkit:webkit:1.14.0'              // 1.15+ -> minSdk23
     implementation 'androidx.legacy:legacy-preference-v14:1.0.0'
 
     // Markdown convertor (Flexmark) - https://github.com/vsch/flexmark-java/releases

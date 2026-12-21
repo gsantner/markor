@@ -18,9 +18,11 @@ import android.text.TextUtils;
 import android.webkit.WebView;
 import android.widget.Toast;
 
+import androidx.annotation.ColorInt;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
+
 
 import net.gsantner.markor.R;
 import net.gsantner.markor.activity.openeditor.OpenEditorQuickNoteActivity;
@@ -44,6 +46,12 @@ public class MarkorContextUtils extends GsContextUtils {
         if (context != null) {
             setChooserTitle(context.getString(R.string.share_to_arrow));
         }
+    }
+
+    @ColorInt
+    public int getBarForegroundColor(final Context context) {
+        final int background = AppSettings.get(context).getConfiguredBarBackgroundColor();
+        return rcolor(context, shouldColorOnTopBeLight(background) ? R.color.dark__primary_text : R.color.light__primary_text);
     }
 
     public <T extends GsContextUtils> T applySpecialLaunchersVisibility(final Context context, boolean extraLaunchersEnabled) {

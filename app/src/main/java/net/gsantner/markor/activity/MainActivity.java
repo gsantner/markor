@@ -12,6 +12,7 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.ActivityManager;
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Build;
 import android.os.Bundle;
@@ -70,7 +71,6 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
     private MoreFragment _more;
     private FloatingActionButton _fab;
 
-    private MarkorContextUtils _cu;
     private File _quickSwitchPrevFolder = null;
     private File _startFolder = null, _showFile = null;
 
@@ -86,7 +86,6 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
         } catch (Exception ignored) {
         }
 
-        _cu = new MarkorContextUtils(this);
         setContentView(R.layout.main__activity);
         _bottomNav = findViewById(R.id.bottom_navigation_bar);
         _viewPager = findViewById(R.id.main__view_pager_container);
@@ -154,11 +153,6 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
         if (startTab != R.id.nav_notebook && MarkorContextUtils.getValidIntentFile(getIntent(), null) == null) {
             _viewPager.postDelayed(() -> _viewPager.setCurrentItem(tabIdToPos(startTab)), 100);
         }
-    }
-
-    @Override
-    public Integer getNewNavigationBarColor() {
-        return _appSettings.getConfiguredBarBackgroundColor();
     }
 
     @Override
@@ -281,7 +275,7 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
         getMenuInflater().inflate(R.menu.main__menu, menu);
         menu.findItem(R.id.action_settings).setVisible(_appSettings.isShowSettingsOptionInMainToolbar());
 
-        _cu.tintMenuItems(menu, true, _cu.rcolor(this, R.color.dark__primary_text));
+        _cu.tintMenuItems(menu, true, _cu.getBarForegroundColor(this));
         _cu.setSubMenuIconsVisibility(menu, true);
         return true;
     }
@@ -294,17 +288,18 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
         }
 
         if (_appSettings.isRecreateMainRequired()) {
-            // recreate(); // does not remake fragments
             final Intent intent = getIntent();
             overridePendingTransition(0, 0);
             intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION);
             finish();
             overridePendingTransition(0, 0);
             startActivity(intent);
+            return;
         }
 
         _cu.setKeepScreenOn(this, _appSettings.isKeepScreenOn());
         applyMainBottomTabBarAppearance();
+        invalidateOptionsMenu();
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP && _appSettings.isMultiWindowEnabled()) {
             setTaskDescription(new ActivityManager.TaskDescription(getString(R.string.app_name)));
         }
@@ -328,11 +323,6 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
         }
     }
 
-    @Override
-    public void onPostResume() {
-        super.onPostResume();
-    }
-
     private void applyMainBottomTabBarAppearance() {
         if (_bottomNav == null) {
             return;
@@ -343,6 +333,10 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
 
         _bottomNav.setBackgroundColor(barColor);
         _bottomNav.setItemBackground(new ColorDrawable(barColor));
+        final ColorStateList foreground = new ColorStateList(new int[][]{{android.R.attr.state_checked}, {}},
+                new int[]{_cu.rcolor(this, R.color.accent), _cu.getBarForegroundColor(this)});
+        _bottomNav.setItemIconTintList(foreground);
+        _bottomNav.setItemTextColor(foreground);
         _bottomNav.setLabelVisibilityMode(showTabTitles
                 ? NavigationBarView.LABEL_VISIBILITY_LABELED
                 : NavigationBarView.LABEL_VISIBILITY_UNLABELED);

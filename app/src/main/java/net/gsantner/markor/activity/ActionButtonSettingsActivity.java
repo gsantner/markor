@@ -84,7 +84,7 @@ public class ActionButtonSettingsActivity extends MarkorBaseActivity {
         final MenuInflater inflater = getMenuInflater();
         inflater.inflate(R.menu.action_order__menu, menu);
 
-        _cu.tintMenuItems(menu, true, _cu.rcolor(this, R.color.dark__primary_text));
+        _cu.tintMenuItems(menu, true, _cu.getBarForegroundColor(this));
         return true;
     }
 

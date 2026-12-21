@@ -745,7 +745,7 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
     }
 
     public void applyAppTheme() {
-        GsContextUtils.instance.applyDayNightTheme(getString(R.string.pref_key__app_theme, getAppThemeName()));
+        GsContextUtils.instance.applyDayNightTheme(getAppThemeName());
     }
 
     public String getAppThemeName() {

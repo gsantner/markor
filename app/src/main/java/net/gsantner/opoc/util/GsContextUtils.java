@@ -2644,7 +2644,10 @@ public class GsContextUtils {
                 color = ContextCompat.getColor(context, color);
             }
 
-            context.getWindow().setStatusBarColor(color);
+            final Window window = context.getWindow();
+            final boolean darkIcons = !shouldColorOnTopBeLight(color);
+            window.setStatusBarColor(darkIcons && Build.VERSION.SDK_INT < Build.VERSION_CODES.M ? Color.BLACK : color);
+            new WindowInsetsControllerCompat(window, window.getDecorView()).setAppearanceLightStatusBars(darkIcons);
         }
         return thisp();
     }
@@ -2718,22 +2721,9 @@ public class GsContextUtils {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
                     final Window window = context.getWindow();
                     window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
-                    window.setNavigationBarColor(color);
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                        final View decorView = window.getDecorView();
-                        final boolean useDarkNavIcons = !shouldColorOnTopBeLight(color);
-                        final WindowInsetsControllerCompat controller = new WindowInsetsControllerCompat(window, decorView);
-                        controller.setAppearanceLightNavigationBars(useDarkNavIcons);
-
-                        // Keep the legacy flag in sync for OEMs that still depend on decor view UI flags.
-                        int systemUiVisibility = decorView.getSystemUiVisibility();
-                        if (useDarkNavIcons) {
-                            systemUiVisibility |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
-                        } else {
-                            systemUiVisibility &= ~View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
-                        }
-                        decorView.setSystemUiVisibility(systemUiVisibility);
-                    }
+                    final boolean darkIcons = !shouldColorOnTopBeLight(color);
+                    window.setNavigationBarColor(darkIcons && Build.VERSION.SDK_INT < Build.VERSION_CODES.O ? Color.BLACK : color);
+                    new WindowInsetsControllerCompat(window, window.getDecorView()).setAppearanceLightNavigationBars(darkIcons);
                 }
             } catch (Exception ignored) {
             }
