@@ -115,6 +115,18 @@ public class MarkorDialogFactory {
         GsSearchOrCustomTextDialog.showMultiChoiceDialogWithSearchFilterUI(activity, dopt);
     }
 
+    public static final int TABLE_COLUMNS_MAX = 100;
+
+    /**
+     * Parse the column count entered in the insert table dialog
+     *
+     * @return The number of columns, or -1 if the text is not a number from 1 to TABLE_COLUMNS_MAX
+     */
+    public static int parseTableColumnCount(final String colsStr) {
+        final int cols = GsTextUtils.tryParseInt(colsStr, -1);
+        return (cols >= 1 && cols <= TABLE_COLUMNS_MAX) ? cols : -1;
+    }
+
     public static void showInsertTableRowDialog(final Activity activity, final boolean isHeader, GsCallback.a2<Integer, Boolean> callback) {
         final AppSettings as = AppSettings.get(activity);
         final DialogOptions dopt = baseConf(activity);
@@ -135,8 +147,11 @@ public class MarkorDialogFactory {
                 "| 2  | Anna | text |";
 
         dopt.callback = colsStr -> {
-            as.setInt(PREF_LAST_USED_TABLE_SIZE, Integer.parseInt(colsStr));
-            callback.callback(Integer.parseInt(colsStr), isHeader);
+            final int cols = parseTableColumnCount(colsStr);
+            if (cols > 0) {
+                as.setInt(PREF_LAST_USED_TABLE_SIZE, cols);
+                callback.callback(cols, isHeader);
+            }
         };
         dopt.data = availableData;
         dopt.isSoftInputVisible = false;
