@@ -1,0 +1,9 @@
+# Override parent build/ ignore for pdfjs build files needed by viewer.mjs
+!pdfjs/build/
+
+# Source maps
+*.map
+
+# PDF.js non-required files
+pdfjs/web/debug*
+pdfjs/web/compressed.tracemonkey-pldi-09.pdf
