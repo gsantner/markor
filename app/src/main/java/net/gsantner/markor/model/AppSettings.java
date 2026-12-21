@@ -30,6 +30,7 @@ import net.gsantner.markor.activity.MarkorBaseActivity;
 import net.gsantner.markor.format.FormatRegistry;
 import net.gsantner.markor.util.MarkorContextUtils;
 import net.gsantner.markor.util.ShortcutUtils;
+import other.writeily.widget.WrMarkorWidgetProvider;
 import net.gsantner.opoc.format.GsTextUtils;
 import net.gsantner.opoc.frontend.filebrowser.GsFileBrowserListAdapter;
 import net.gsantner.opoc.model.GsSharedPreferencesPropertyBackend;
@@ -674,6 +675,8 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
         limitListTo(v, 20, true);
         setStringList(R.string.pref_key__recent_documents, v, _prefApp);
         setPopularDocuments(getPopularDocumentsSorted());
+        ShortcutUtils.setShortcuts(_context);
+        WrMarkorWidgetProvider.updateLauncherWidgets();
     }
 
     public ArrayList<String> getRecentDocuments() {
