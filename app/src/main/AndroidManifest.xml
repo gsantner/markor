@@ -112,7 +112,8 @@
 
         <receiver
             android:name="other.writeily.widget.WrMarkorWidgetProvider"
-            android:exported="true">
+            android:exported="true"
+            android:label="@string/file_browser">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -127,7 +128,8 @@
 
         <receiver
             android:name=".widget.TodoWidgetProvider"
-            android:exported="true">
+            android:exported="true"
+            android:label="@string/todo_list">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
