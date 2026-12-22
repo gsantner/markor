@@ -790,7 +790,7 @@ public class GsFileUtils {
             final Comparator<K> keyComparator
     ) {
         GsCollectionUtils.keySort(files,
-                file -> Pair.create(keyFn.callback(file), file.getName().toLowerCase()),
+                file -> androidx.core.util.Pair.create(keyFn.callback(file), file.getName().toLowerCase()),
                 (left, right) -> {
                     final int keyResult = keyComparator.compare(left.first, right.first);
                     return keyResult != 0 ? keyResult : NATURAL_SORT_COMPARATOR.compare(left.second, right.second);
