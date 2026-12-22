@@ -177,7 +177,9 @@ public class MarkdownActionButtons extends ActionButtonBase {
                 return true;
             }
             case R.string.abid_markdown_horizontal_line: {
-                _hlEditor.insertOrReplaceTextOnCursor("----\n");
+                final String insertion = getHorizontalLineInsertion(
+                        _hlEditor.getText(), _hlEditor.getSelectionStart());
+                _hlEditor.insertOrReplaceTextOnCursor(insertion);
                 return true;
             }
             case R.string.abid_markdown_table_insert_columns: {
@@ -193,6 +195,11 @@ public class MarkdownActionButtons extends ActionButtonBase {
                 return runCommonAction(action);
             }
         }
+    }
+
+    static String getHorizontalLineInsertion(final CharSequence text, final int selectionStart) {
+        final boolean needsLeadingNewline = selectionStart > 0 && text.charAt(selectionStart - 1) != '\n';
+        return needsLeadingNewline ? "\n----\n" : "----\n";
     }
 
     /**
