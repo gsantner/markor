@@ -283,6 +283,7 @@ public class GsFileBrowserListAdapter extends RecyclerView.Adapter<GsFileBrowser
     public void onDetachedFromRecyclerView(@NonNull final RecyclerView view) {
         _loadGeneration++;
         _executorService.getQueue().clear();
+        _executorService.shutdown();
         stopFolderObserver();
         _layoutManager = null;
         _recyclerView = null;
