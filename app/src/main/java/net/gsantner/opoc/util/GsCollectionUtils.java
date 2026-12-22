@@ -9,7 +9,7 @@
 #########################################################*/
 package net.gsantner.opoc.util;
 
-import android.util.Pair;
+import androidx.core.util.Pair;
 
 import net.gsantner.opoc.wrapper.GsCallback;
 
