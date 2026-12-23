@@ -782,7 +782,6 @@ public class GsFileUtils {
     }
 
     public static final String SORT_BY_NAME = "NAME", SORT_BY_FILESIZE = "FILESIZE", SORT_BY_MTIME = "MTIME", SORT_BY_MIMETYPE = "MIMETYPE";
-
     private final static AlphanumComparator NATURAL_SORT_COMPARATOR = new AlphanumComparator();
 
     private static <K> void sortFilesByKeyThenName(

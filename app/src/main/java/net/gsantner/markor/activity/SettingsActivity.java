@@ -216,13 +216,9 @@ public class SettingsActivity extends MarkorBaseActivity {
                 // Theme will be applied when MainActivity recreates itself (in MarkorBaseActivity.onCreate)
                 activityRetVal = RESULT.RESTART_REQ;
                 _appSettings.setRecreateMainRequired(true);
+                TodoWidgetProvider.updateTodoWidgets();
                 // Show a toast to inform the user
                 Toast.makeText(context, R.string.theme_will_apply_after_returning, Toast.LENGTH_SHORT).show();
-
-                TodoWidgetProvider.updateTodoWidgets();
-                if (getActivity() != null) {
-                    getActivity().recreate();
-                }
             } else if (eq(key, R.string.pref_key__basic_color_scheme__fg_dark, R.string.pref_key__basic_color_scheme__bg_dark,
                     R.string.pref_key__basic_color_scheme__fg_light, R.string.pref_key__basic_color_scheme__bg_light)) {
                 TodoWidgetProvider.updateTodoWidgets();
