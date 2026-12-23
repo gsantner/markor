@@ -430,7 +430,7 @@ public class GsFileBrowserListAdapter extends RecyclerView.Adapter<GsFileBrowser
 
         switch (view.getId()) {
             case R.id.opoc_filesystem_item__root: {
-                // A own item was clicked
+                // An own item was clicked
                 if (data.file != null) {
                     if (areItemsSelected()) {
                         // There are 1 or more items selected yet
@@ -477,6 +477,10 @@ public class GsFileBrowserListAdapter extends RecyclerView.Adapter<GsFileBrowser
         final boolean changed = !_currentSelection.isEmpty();
         _currentSelection.clear();
         notifySelectionChanged(changed);
+    }
+
+    public int getCurrentSelectionSize() {
+        return _currentSelection.size();
     }
 
     public boolean areItemsSelected() {
@@ -779,10 +783,10 @@ public class GsFileBrowserListAdapter extends RecyclerView.Adapter<GsFileBrowser
 
         // Don't sort recent or virtual container items - use the default order
         if (isFolderSortable(folder)) {
-            GsFileUtils.sortFiles(newData, _dopt.sortOrder);
+            GsFileUtils.sortFiles(newData, _dopt.sortOrder, _dopt.favouriteFiles);
         }
 
-        // Testing if modtimes have changed (modtimes generally only increase)
+        // Testing if mod-time have changed (mod-time generally only increase)
         final long modSum = GsCollectionUtils.accumulate(newData, (f, s) -> s + f.lastModified(), 0L);
         final boolean modSumChanged = modSum != _prevModSum;
 
