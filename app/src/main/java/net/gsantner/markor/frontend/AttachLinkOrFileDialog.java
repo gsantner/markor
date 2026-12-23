@@ -269,8 +269,7 @@ public class AttachLinkOrFileDialog {
 
         // use <> links to properly deal with space characters in paths
         if (path.contains(" ")) {
-            // check for and add "<" and ">" separately to be more robust against allready
-            // (partially?) escaped inputs
+            // check for and add "<" and ">" separately to be more robust against already (partially?) escaped inputs
             if (!path.startsWith("<")) {
                 path = "<" + path;
             }
