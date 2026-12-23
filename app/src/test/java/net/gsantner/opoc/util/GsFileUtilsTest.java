@@ -37,7 +37,7 @@ public class GsFileUtilsTest {
             final File... expected
     ) {
         final List<File> files = new ArrayList<>(input);
-        GsFileUtils.sortFiles(files, order);
+        GsFileUtils.sortFiles(files, order, new ArrayList<>());
         assertEquals(Arrays.asList(expected), files);
     }
 
