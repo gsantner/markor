@@ -22,4 +22,12 @@ public class DocumentConstructionTests {
 
         assertThat(document.getFormat()).isEqualTo(FormatRegistry.FORMAT_TODOTXT);
     }
+
+    @Test
+    public void pdfIsRecognizedAsSupportedBinaryNotExternal() {
+        final File pdf = new File("document.pdf");
+        assertThat(FormatRegistry.isFileSupported(pdf)).isTrue();
+        assertThat(FormatRegistry.isExternalFile(pdf)).isFalse();
+        assertThat(FormatRegistry.CONVERTER_EMBEDBINARY.isFileOutOfThisFormat(pdf)).isTrue();
+    }
 }
