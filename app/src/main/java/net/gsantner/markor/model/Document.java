@@ -72,6 +72,9 @@ public class Document implements Serializable {
     private long _lastHash = 0;
     private int _lastLength = -1;
 
+    // Set if the file is encrypted and could not be decrypted on last load, must not be overwritten then
+    private boolean _isDecryptFailed = false;
+
     public Document(@NonNull final File f) {
         this(f, FormatRegistry.FORMAT_UNKNOWN);
 
@@ -184,6 +187,16 @@ public class Document implements Serializable {
         return isEncrypted(file);
     }
 
+    @RequiresApi(api = Build.VERSION_CODES.M)
+    static boolean isEncryptedContent(final String content) {
+        for (final JavaPasswordbasedCryption.Version version : JavaPasswordbasedCryption.Version.values()) {
+            if (content.startsWith(version.name())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     private void setContentHash(final CharSequence s) {
         _lastLength = s != null ? s.length() : 0;
         _lastHash = s != null ? GsFileUtils.crc32(s) : 0;
@@ -197,6 +210,7 @@ public class Document implements Serializable {
     String loadContent(final Context context) {
         String content;
         final char[] pw;
+        _isDecryptFailed = false;
 
         if (isBinaryFileNoTextLoading()) {
             content = "";
@@ -216,6 +230,7 @@ public class Document implements Serializable {
                 Toast.makeText(context, R.string.could_not_decrypt_file_content_wrong_password_or_is_the_file_maybe_not_encrypted, Toast.LENGTH_LONG).show();
                 Log.e(Document.class.getName(), "loadDocument:  decrypt failed for File " + file + ". " + e.getMessage(), e);
                 content = "";
+                _isDecryptFailed = true;
             }
         } else {
             // We try to load 2x. If both times fail, we return null
@@ -226,6 +241,8 @@ public class Document implements Serializable {
             }
             content = result.first;
             _fileInfo = result.second;
+            // Encrypted, but there is no password to decrypt it
+            _isDecryptFailed = isEncrypted() && isEncryptedContent(content);
         }
 
         if (MainActivity.IS_DEBUG_ENABLED) {
@@ -238,11 +255,11 @@ public class Document implements Serializable {
                             + "<, Language override >" + AppSettings.get(context).getLanguage() + "<");
         }
 
-        if (_fileInfo != null && _fileInfo.ioError) {
+        if (_isDecryptFailed || (_fileInfo != null && _fileInfo.ioError)) {
             // Force next load on failure
             setContentHash(null);
             resetChangeTracking();
-            Log.i(Document.class.getName(), "loadDocument:  File " + file + " read error, could not load file.");
+            Log.i(Document.class.getName(), "loadDocument:  File " + file + (_isDecryptFailed ? " decrypt" : " read") + " error, could not load file.");
             return null;
         } else {
             // Also set hash and time on load - should prevent unnecessary saves
@@ -286,6 +303,12 @@ public class Document implements Serializable {
     public synchronized boolean saveContent(final Activity context, final CharSequence content, MarkorContextUtils cu, final boolean isManualSave) {
         if (isBinaryFileNoTextLoading()) {
             return true;
+        }
+
+        // Never overwrite encrypted content which could not be loaded
+        if (_isDecryptFailed) {
+            Log.w(Document.class.getName(), "saveContent:  File " + file + " was not decrypted, will not overwrite it.");
+            return false;
         }
 
         if (!isManualSave && TextUtils.getTrimmedLength(content) < GsContextUtils.TEXT_FILE_OVERWRITE_MIN_TEXT_LENGTH) {
