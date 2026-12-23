@@ -22,7 +22,6 @@ import android.app.Activity;
 import android.content.Context;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
-import android.os.Environment;
 import android.util.Pair;
 import android.view.KeyEvent;
 import android.view.Menu;
@@ -257,11 +256,14 @@ public class GsFileBrowserFragment extends GsFragmentBase<GsSharedPreferencesPro
         final File quickNote = _appSettings.getQuickNoteFile();
         final File todo = _appSettings.getTodoFile();
         final File notebook = _appSettings.getNotebookDirectory();
-        final File androidDir = new File(Environment.getExternalStorageDirectory(), "Android");
+        final List<File> androidDirs = new ArrayList<>();
+        for (final Pair<File, String> storage : _cu.getStorages(getContext(), true, true)) {
+            androidDirs.add(new File(storage.first, "Android"));
+        }
         final Collection<File> favFiles = _dopt.favouriteFiles != null ? _dopt.favouriteFiles : Collections.emptySet();
         for (final File f : selFiles) {
             selTextFilesOnly &= FormatRegistry.isFileSupported(f, true);
-            final boolean copyable = !notebook.equals(f) && !androidDir.equals(f) && !androidDir.equals(f.getParentFile()) && !GsFileBrowserListAdapter.isVirtualFolder(f) && f.canWrite();
+            final boolean copyable = !notebook.equals(f) && !androidDirs.contains(f) && !androidDirs.contains(f.getParentFile()) && !GsFileBrowserListAdapter.isVirtualFolder(f) && f.canWrite();
             selCopyable &= copyable;
             selWritable &= copyable && !quickNote.equals(f) && !todo.equals(f);
             selDirectoriesOnly &= GsFileUtils.isDirectory(f);
