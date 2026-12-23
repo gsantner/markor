@@ -518,6 +518,7 @@ public class AttachLinkOrFileDialog {
                 MarkorDialogFactory.showNotebookFilterDialog(activity, null, null, (file, l) -> {
                     setFields.callback(file);
                 });
+                break;
             }
             case LINK_DIALOG:
             case AUDIO_DIALOG:
