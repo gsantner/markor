@@ -15,6 +15,7 @@ import android.content.Context;
 import androidx.documentfile.provider.DocumentFile;
 
 import net.gsantner.markor.frontend.MarkorDialogFactory;
+import net.gsantner.markor.model.AppSettings;
 import net.gsantner.markor.util.MarkorContextUtils;
 import net.gsantner.opoc.util.GsFileUtils;
 
@@ -140,6 +141,8 @@ public class WrMarkorSingleton {
                     moveOrCopy(activity, file, GsFileUtils.findNonConflictingDest(destDir, file.getName()), isMove);
                 } else if (resolution == ConflictResolution.OVERWRITE) {
                     if (deleteFile(dest, activity)) {
+                        // The new file must not take over the settings of the replaced one
+                        AppSettings.get(activity).removeDocumentSettings(dest);
                         moveOrCopy(activity, file, dest, isMove);
                     }
                 } else if (resolution == ConflictResolution.ASK) {
