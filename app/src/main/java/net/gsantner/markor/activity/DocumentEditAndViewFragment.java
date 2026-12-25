@@ -469,7 +469,15 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         if (_document.hasFileChangedSinceLastLoad()) {
 
             final String content = _document.loadContent(getContext());
+
+            // Do not allow editing if the file could not be loaded
+            _hlEditor.setEnabled(content != null);
+            setActionBarVisibility();
+
             if (content == null) {
+                if (_document.isEncrypted()) {
+                    _hlEditor.setText(""); // Do not copy previously decrypted text to the clipboard
+                }
                 errorClipText();
                 return false;
             }
@@ -808,7 +816,7 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
 
         final View bar = view.findViewById(R.id.document__fragment__edit__text_actions_bar);
         if (bar != null && _verticalScrollView != null) {
-            final boolean visible = _format.getActions().loadActionBarVisible() && _textActionsBar.getChildCount() > 0;
+            final boolean visible = _hlEditor.isEnabled() && _format.getActions().loadActionBarVisible() && _textActionsBar.getChildCount() > 0;
             parent.setVisibility(visible ? View.VISIBLE : View.GONE);
         }
     }
