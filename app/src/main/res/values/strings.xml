@@ -306,6 +306,7 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="keep_existing_file">- Files and folders are not overwritten</string>
     <string name="multiple_windows">Multiple windows</string>
     <string name="font">Font</string>
+    <string name="add_own_fonts_by_placing_them_in_notebook_fonts_folder">Add your own fonts (.ttf, .otf) by placing them in the &gt;Notebook/.app/fonts&lt; folder.</string>
     <string name="open_new_documents_always_in_new_window">Open documents always in separate windows. Switch using the \'recents\' key of your device.</string>
     <string name="enter_or_select_format">Enter or select format</string>
     <string name="pick_date">Pick date</string>

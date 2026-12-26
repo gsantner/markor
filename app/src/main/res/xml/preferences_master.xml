@@ -246,6 +246,7 @@
             android:defaultValue="@string/default_font_family"
             android:icon="@drawable/ic_format_shapes_black_24dp"
             android:key="@string/pref_key__font_family"
+            android:summary="@string/add_own_fonts_by_placing_them_in_notebook_fonts_folder"
             android:title="@string/font" />
         <androidx.preference.SeekBarPreference
             android:defaultValue="15"
