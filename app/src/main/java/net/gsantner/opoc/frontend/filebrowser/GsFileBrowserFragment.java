@@ -266,6 +266,8 @@ public class GsFileBrowserFragment extends GsFragmentBase<GsSharedPreferencesPro
             final boolean copyable = !notebook.equals(f) && !androidDirs.contains(f) && !androidDirs.contains(f.getParentFile()) && !GsFileBrowserListAdapter.isVirtualFolder(f) && f.canWrite();
             selCopyable &= copyable;
             selWritable &= copyable && !quickNote.equals(f) && !todo.equals(f);
+            // Folders containing these must stay too, otherwise the settings point to a missing path
+            selWritable &= !GsFileUtils.isChild(f, notebook) && !GsFileUtils.isChild(f, quickNote) && !GsFileUtils.isChild(f, todo);
             selDirectoriesOnly &= GsFileUtils.isDirectory(f);
             allSelectedFav &= favFiles.contains(f);
         }
