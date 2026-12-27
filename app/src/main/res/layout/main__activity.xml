@@ -16,14 +16,12 @@
     android:layout_height="match_parent"
     android:background="@color/background"
     android:fitsSystemWindows="true"
-    android:theme="@style/AppTheme.Unified"
     tools:context="net.gsantner.markor.activity.MainActivity">
 
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/appbar"
         android:layout_width="0dp"
         android:layout_height="?attr/actionBarSize"
-        android:theme="@style/AppTheme.Light.AppBarOverlay"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -33,8 +31,7 @@
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             android:background="?attr/colorPrimary"
-            android:theme="@style/LightTextToolbarOverlay"
-            app:subtitleTextColor="@color/dark__secondary_text"
+            android:theme="?attr/actionBarTheme"
             app:title="@string/app_name">
 
         </androidx.appcompat.widget.Toolbar>
@@ -69,8 +66,6 @@
         android:layout_height="wrap_content"
         android:background="@color/primary"
         app:itemBackground="@color/primary"
-        app:itemIconTint="@drawable/bottomnav_color_selector"
-        app:itemTextColor="@drawable/bottomnav_color_selector"
         app:itemIconSize="@dimen/main_bottom_bar_icon_size"
         app:labelVisibilityMode="labeled"
         app:layout_constraintBottom_toBottomOf="parent"

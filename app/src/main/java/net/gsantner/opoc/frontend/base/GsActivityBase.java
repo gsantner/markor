@@ -28,7 +28,6 @@ import androidx.fragment.app.FragmentManager;
 
 import net.gsantner.opoc.model.GsSharedPreferencesPropertyBackend;
 import net.gsantner.opoc.util.GsContextUtils;
-import net.gsantner.opoc.wrapper.GsCallback;
 
 import java.util.concurrent.atomic.AtomicBoolean;
 
@@ -37,11 +36,8 @@ public abstract class GsActivityBase<AS extends GsSharedPreferencesPropertyBacke
     protected final AtomicBoolean _activityFirstTimeVisible = new AtomicBoolean(true);
     protected AS _appSettings;
     protected Bundle _savedInstanceState;
-    protected GsContextUtils _cu;
+    protected CU _cu;
     private int m_initialToolbarHeight = 0;
-
-    private final GsCallback.a0 m_setActivityBackgroundColor = () -> GsContextUtils.instance.setActivityBackgroundColor(GsActivityBase.this, getNewActivityBackgroundColor());
-    private final GsCallback.a0 m_setActivityNavigationBarColor = () -> GsContextUtils.instance.setActivityNavigationBarBackgroundColor(GsActivityBase.this, getNewNavigationBarColor());
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -57,9 +53,6 @@ public abstract class GsActivityBase<AS extends GsSharedPreferencesPropertyBacke
         _savedInstanceState = savedInstanceState;
         _appSettings = createAppSettingsInstance();
         _cu = createContextUtilsInstance();
-
-        m_setActivityBackgroundColor.callback();
-        m_setActivityNavigationBarColor.callback();
 
         // Set secure flag / disallow screenshots
         if (isFlagSecure() != null) {
@@ -95,8 +88,7 @@ public abstract class GsActivityBase<AS extends GsSharedPreferencesPropertyBacke
     @Override
     protected void onResume() {
         super.onResume();
-        m_setActivityBackgroundColor.callback();
-        m_setActivityNavigationBarColor.callback();
+        applyActivityBackgroundColor();
 
         // Setup the call to toolbar click events
         // Do this every time the activity is created, to accommodate lifecycle changes
@@ -143,13 +135,12 @@ public abstract class GsActivityBase<AS extends GsSharedPreferencesPropertyBacke
     }
 
     @ColorInt
-    public Integer getNewNavigationBarColor() {
+    public Integer getNewActivityBackgroundColor() {
         return null;
     }
 
-    @ColorInt
-    public Integer getNewActivityBackgroundColor() {
-        return null;
+    protected void applyActivityBackgroundColor() {
+        _cu.setActivityBackgroundColor(this, getNewActivityBackgroundColor());
     }
 
     public Boolean isFlagSecure() {

@@ -1,6 +1,5 @@
 package net.gsantner.markor.activity;
 
-import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.KeyEvent;
@@ -22,19 +21,21 @@ public abstract class MarkorBaseActivity extends GsActivityBase<AppSettings, Mar
         super.onCreate(savedInstanceState);
 
         _appSettings.applyAppTheme();
+        if (!_cu.shouldColorOnTopBeLight(_appSettings.getConfiguredBarBackgroundColor())) {
+            getTheme().applyStyle(R.style.LightBarOverlay, true);
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
             getWindow().setEnterTransition(null);
             getWindow().setExitTransition(null);
         }
         _cu.setAppLanguage(this, _appSettings.getLanguage());
-        if (_appSettings.isHideSystemStatusbar()) {
-            getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN);
-        }
+        applyStatusBarVisibility();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
+        applyStatusBarVisibility();
         applyActivityBarBackgroundColors();
     }
 
@@ -43,13 +44,13 @@ public abstract class MarkorBaseActivity extends GsActivityBase<AppSettings, Mar
     }
 
     @Override
-    public Integer getNewNavigationBarColor() {
-        return Color.BLACK;
+    public Integer getNewActivityBackgroundColor() {
+        return _appSettings.getUiBackgroundColor();
     }
 
-    @Override
-    public Integer getNewActivityBackgroundColor() {
-        return _appSettings.getAppThemeName().contains("black") ? Color.BLACK : null;
+    protected void applyStatusBarVisibility() {
+        final int fullscreen = WindowManager.LayoutParams.FLAG_FULLSCREEN;
+        getWindow().setFlags(_appSettings.isHideSystemStatusbar() ? fullscreen : 0, fullscreen);
     }
 
     public void applyActivityBarBackgroundColors() {
@@ -58,9 +59,20 @@ public abstract class MarkorBaseActivity extends GsActivityBase<AppSettings, Mar
         final Toolbar toolbar = findViewById(R.id.toolbar);
         if (toolbar != null) {
             toolbar.setBackgroundColor(backgroundColor);
+            final boolean lightText = _cu.shouldColorOnTopBeLight(backgroundColor);
+            final int foreground = _cu.getBarForegroundColor(this);
+            toolbar.setTitleTextColor(foreground);
+            toolbar.setSubtitleTextColor(_cu.rcolor(this, lightText ? R.color.dark__secondary_text : R.color.light__secondary_text));
+            if (toolbar.getNavigationIcon() != null) {
+                toolbar.setNavigationIcon(_cu.tintDrawable(toolbar.getNavigationIcon(), foreground));
+            }
+            if (toolbar.getOverflowIcon() != null) {
+                toolbar.setOverflowIcon(_cu.tintDrawable(toolbar.getOverflowIcon(), foreground));
+            }
         }
 
         _cu.setStatusbarColor(this, backgroundColor);
+        _cu.setActivityNavigationBarBackgroundColor(this, backgroundColor);
     }
 
     @Override

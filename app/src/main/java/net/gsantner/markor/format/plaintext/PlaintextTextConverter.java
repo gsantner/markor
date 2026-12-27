@@ -61,9 +61,8 @@ public class PlaintextTextConverter extends TextConverterBase {
         ///////////////////////////////////////////
         // Convert
         ///////////////////////////////////////////
-        if (EXT_HTML.contains(extWithDot)) {
-            // HTML: Display it
-            converted += markup;
+        if (rendersHtmlDocument(file)) {
+            converted = markup;
         } else if (extWithDot.matches(EmbedBinaryTextConverter.EXT_MATCHES_M3U_PLAYLIST) || extWithDot.matches(EmbedBinaryTextConverter.EXT_IMAGE_TEXTUAL)) {
             // Playlist: Load in Embed-Binary view-mode
             return FormatRegistry.CONVERTER_EMBEDBINARY.convertMarkup(markup, context, lightMode, lineNum, file);
@@ -80,6 +79,11 @@ public class PlaintextTextConverter extends TextConverterBase {
                     + HTML101_BODY_PRE_END;
         }
         return putContentIntoTemplate(context, converted, lightMode, file, onLoadJs, head);
+    }
+
+    @Override
+    public boolean rendersHtmlDocument(File file) {
+        return file != null && EXT_HTML.contains(GsFileUtils.getFilenameExtension(file).toLowerCase(Locale.ROOT));
     }
 
     @Override

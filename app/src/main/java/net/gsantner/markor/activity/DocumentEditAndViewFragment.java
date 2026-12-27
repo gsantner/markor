@@ -44,6 +44,8 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SearchView;
 import androidx.fragment.app.FragmentActivity;
+import androidx.webkit.WebSettingsCompat;
+import androidx.webkit.WebViewFeature;
 
 import com.google.android.material.snackbar.Snackbar;
 
@@ -193,10 +195,7 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         _hlEditor.setLineSpacing(0, _appSettings.getEditorLineSpacing());
         _hlEditor.setTextSize(TypedValue.COMPLEX_UNIT_SP, _appSettings.getDocumentFontSize(_document.path));
         _hlEditor.setTypeface(GsFontPreferenceCompat.typeface(getContext(), _appSettings.getFontFamily(), Typeface.NORMAL));
-        final int editorBackgroundColor = _appSettings.getEditorBackgroundColor();
-        _hlEditor.setBackgroundColor(editorBackgroundColor);
-        _editorHolder.setBackgroundColor(editorBackgroundColor);
-        _hlEditor.setTextColor(_appSettings.getEditorForegroundColor());
+        applyEditorColors();
         _hlEditor.setGravity(_appSettings.isEditorStartEditingInCenter() ? Gravity.CENTER : Gravity.NO_GRAVITY);
         _hlEditor.setHighlightingEnabled(_appSettings.getDocumentHighlightState(_document.path, _hlEditor.getText()));
         _hlEditor.setAutoFormatEnabled(_appSettings.getDocumentAutoFormatEnabled(_document.path));
@@ -309,6 +308,7 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
 
     @Override
     public void onResume() {
+        applyEditorColors();
         if (_webView != null) {
             _webView.onResume();
         }
@@ -317,6 +317,13 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
             _editTextUndoRedoHelper.setTextView(_hlEditor);
         }
         super.onResume();
+    }
+
+    private void applyEditorColors() {
+        final int background = _appSettings.getEditorBackgroundColor();
+        _hlEditor.setBackgroundColor(background);
+        _editorHolder.setBackgroundColor(background);
+        _hlEditor.setTextColor(_appSettings.getEditorForegroundColor());
     }
 
     @Override
@@ -348,7 +355,7 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
     public void onCreateOptionsMenu(Menu menu, MenuInflater inflater) {
         super.onCreateOptionsMenu(menu, inflater);
         inflater.inflate(R.menu.document__edit__menu, menu);
-        _cu.tintMenuItems(menu, true, _cu.rcolor(getContext(), R.color.dark__primary_text));
+        _cu.tintMenuItems(menu, true, _cu.getBarForegroundColor(getContext()));
         _cu.setSubMenuIconsVisibility(menu, true);
 
         final boolean isExperimentalFeaturesEnabled = _appSettings.isExperimentalFeaturesEnabled();
@@ -1151,8 +1158,13 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
     }
 
     public void updateViewModeText() {
-        if (_webView == null) {
+        final Activity activity = getActivity();
+        if (_webView == null || activity == null) {
             return;
+        }
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)) {
+            final boolean darkenHtml = !_nextConvertToPrintMode && _format.getConverter().rendersHtmlDocument(_document.file) && _cu.isDarkModeEnabled(activity);
+            WebSettingsCompat.setAlgorithmicDarkeningAllowed(_webView.getSettings(), darkenHtml);
         }
         // Don't let text to view mode crash app
         try {

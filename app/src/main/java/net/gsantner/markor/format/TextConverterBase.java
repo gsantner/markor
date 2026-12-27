@@ -138,13 +138,23 @@ public abstract class TextConverterBase {
      */
     public abstract String convertMarkup(String markup, Context context, boolean lightMode, boolean lineNum, File file);
 
+    public boolean rendersHtmlDocument(File file) {
+        return false;
+    }
+
     protected String putContentIntoTemplate(Context context, String content, boolean isExportInLightMode, File file, String onLoadJs, String head) {
         final AppSettings as = AppSettings.get(context);
         final String contentLower = content.toLowerCase();
-        boolean darkTheme = GsContextUtils.instance.isDarkModeEnabled(context) && !isExportInLightMode;
-        String html = HTML_DOCTYPE + HTML001_HEAD_WITH_BASESTYLE.replace(TOKEN_POST_LANG, Locale.getDefault().getLanguage()) + (darkTheme ? HTML002_HEAD_WITH_STYLE_DARK : HTML002_HEAD_WITH_STYLE_LIGHT);
+        final boolean htmlDocument = rendersHtmlDocument(file);
+        final boolean darkTheme = !isExportInLightMode && !htmlDocument && GsContextUtils.instance.isDarkModeEnabled(context);
+        String html = HTML_DOCTYPE + HTML001_HEAD_WITH_BASESTYLE.replace(TOKEN_POST_LANG, Locale.getDefault().getLanguage());
         if (isExportInLightMode) {
-            html = html.replace("html,body{color:#303030;}", "html,body{color: black !important; background-color: white !important;}");
+            html += HTML002_HEAD_WITH_STYLE_LIGHT.replace("html,body{color:#303030;}", "html,body{color: black !important; background-color: white !important;}");
+        } else if (htmlDocument) {
+            // A transparent WebView needs a canvas for pages that specify only their text color.
+            html += CSS_S + "html{background:white;background:Canvas;}" + CSS_E;
+        } else {
+            html += darkTheme ? HTML002_HEAD_WITH_STYLE_DARK : HTML002_HEAD_WITH_STYLE_LIGHT;
         }
         html += HTML004_HEAD_META_VIEWPORT_MOBILE + CSS_TABLE_STYLE + CSS_CLASS_FLOAT + CSS_BUTTON_STYLE_MATERIAL + CSS_BUTTON_STYLE_EMOJIBTN + CSS_CLASS_STICKY;
         final boolean isRtl = as.getDocumentRtlEnabled(file != null ? GsFileUtils.getPath(file) : null);
@@ -181,7 +191,7 @@ public abstract class TextConverterBase {
 
         // Replace tokens
         html = html
-                .replace(TOKEN_BW_INVERSE_OF_THEME, darkTheme ? "white" : "black")
+                .replace(TOKEN_BW_INVERSE_OF_THEME, htmlDocument && !isExportInLightMode ? "currentColor" : (darkTheme ? "white" : "black"))
                 .replace(TOKEN_BW_INVERSE_OF_THEME_HEADER_UNDERLINE, darkTheme ? "#eaecef" : "#696969")
                 .replace(TOKEN_COLOR_GREY_OF_THEME, darkTheme ? "#393939" : GsTextUtils.colorToHexString(ContextCompat.getColor(context, R.color.lighter_grey)))
                 .replace(TOKEN_LINK_COLOR, as.getViewModeLinkColor())

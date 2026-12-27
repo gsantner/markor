@@ -151,7 +151,7 @@ public class GsFileBrowserDialog extends DialogFragment implements GsFileBrowser
 
         _toolBar.setTitleTextColor(rcolor(_dopt.titleTextColor));
         _toolBar.setTitle(_dopt.titleText);
-        _toolBar.setSubtitleTextColor(rcolor(_dopt.secondaryTextColor));
+        _toolBar.setSubtitleTextColor(rcolor(_dopt.titleTextColor));
         setSubtitleApprearance(_toolBar);
         _toolBar.setBackgroundColor(rcolor(_dopt.primaryColor != 0 ? _dopt.primaryColor : R.color.primary));
 
@@ -207,9 +207,10 @@ public class GsFileBrowserDialog extends DialogFragment implements GsFileBrowser
 
     private void updateDotfilesAction(final MenuItem item) {
         final boolean visible = _dopt.sortOrder.showDotFiles;
-        final int iconColor = rcolor(visible ? _dopt.titleTextColor : _dopt.secondaryTextColor);
+        final int iconColor = rcolor(_dopt.titleTextColor);
         item.setIcon(GsContextUtils.instance.tintDrawable(_toolBar.getContext(), R.drawable.ic_regex_24dp, iconColor));
 
+        item.getIcon().setAlpha(visible ? 255 : 160);
         final String label = getString(visible ? R.string.hide_dotfiles : R.string.show_dotfiles);
         item.setTitle(label);
         MenuItemCompat.setTooltipText(item, label);
