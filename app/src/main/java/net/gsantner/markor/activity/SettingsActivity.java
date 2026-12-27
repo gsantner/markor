@@ -32,6 +32,7 @@ import net.gsantner.markor.frontend.MarkorDialogFactory;
 import net.gsantner.markor.frontend.filebrowser.MarkorFileBrowserFactory;
 import net.gsantner.markor.model.AppSettings;
 import net.gsantner.markor.util.BackupUtils;
+import net.gsantner.markor.util.ShortcutUtils;
 import net.gsantner.markor.widget.TodoWidgetProvider;
 import net.gsantner.opoc.frontend.base.GsActivityBase;
 import net.gsantner.opoc.frontend.base.GsPreferenceFragmentBase;
@@ -207,6 +208,12 @@ public class SettingsActivity extends MarkorBaseActivity {
                 _appSettings.applyAppTheme();
                 activity.applyActivityBackgroundColor();
                 activity.applyActivityBarBackgroundColors();
+                _appSettings.setRecreateMainRequired(true);
+                TodoWidgetProvider.updateTodoWidgets();
+                activity.recreate();
+            } else if (eq(key, R.string.pref_key__basic_color_scheme__fg_dark, R.string.pref_key__basic_color_scheme__bg_dark,
+                    R.string.pref_key__basic_color_scheme__fg_light, R.string.pref_key__basic_color_scheme__bg_light)) {
+                TodoWidgetProvider.updateTodoWidgets();
             } else if (eq(key, R.string.pref_key__theming_hide_system_statusbar)) {
                 activity.applyStatusBarVisibility();
             } else if (eq(key, R.string.pref_key__ui_flat_top_bottom_bars)) {
@@ -230,6 +237,7 @@ public class SettingsActivity extends MarkorBaseActivity {
             } else if (eq(key, R.string.pref_key__notebook_directory, R.string.pref_key__quicknote_filepath, R.string.pref_key__todo_filepath)) {
                 WrMarkorWidgetProvider.updateLauncherWidgets();
                 TodoWidgetProvider.updateTodoWidgets();
+                ShortcutUtils.setShortcuts(activity);
             }
         }
 

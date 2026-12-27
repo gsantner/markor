@@ -17,13 +17,11 @@ public class TodoWidgetRemoteViewsFactory implements RemoteViewsService.RemoteVi
 
     private final Context _context;
     private final AppSettings _appSettings;
-    private final Document _document;
     private final List<TodoTxtTask> _tasks;
 
     public TodoWidgetRemoteViewsFactory(Context context, Intent intent) {
         _context = context;
         _appSettings = AppSettings.get(_context);
-        _document = new Document(_appSettings.getTodoFile());
         _tasks = new ArrayList<>();
     }
 
@@ -35,7 +33,7 @@ public class TodoWidgetRemoteViewsFactory implements RemoteViewsService.RemoteVi
     @Override
     public void onDataSetChanged() {
         _tasks.clear();
-        final String content = _document.loadContent(_context);
+        final String content = new Document(_appSettings.getTodoFile()).loadContent(_context);
         if (content == null) {
             return;
         }

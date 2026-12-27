@@ -121,11 +121,12 @@ public class MarkorDialogFactory {
         final String PREF_LAST_USED_TABLE_SIZE = "pref_key_last_used_table_size";
         final int lastUsedTableSize = as.getInt(PREF_LAST_USED_TABLE_SIZE, 3);
         final List<String> availableData = new ArrayList<>();
-        for (int i = 2; i <= 5; i++) {
+        for (int i = 2; i <= 15; i++) {
             availableData.add(Integer.toString(i));
         }
 
         dopt.titleText = R.string.table;
+        dopt.isSearchEnabled = false;
         dopt.messageText = activity.getString(R.string.how_much_columns_press_table_button_long_to_start_table) + "\n";
         dopt.messageText += activity.getString(R.string.example_of_a_markdown_table) + ":\n\n";
         dopt.messageText += "" +
@@ -135,8 +136,9 @@ public class MarkorDialogFactory {
                 "| 2  | Anna | text |";
 
         dopt.callback = colsStr -> {
-            as.setInt(PREF_LAST_USED_TABLE_SIZE, Integer.parseInt(colsStr));
-            callback.callback(Integer.parseInt(colsStr), isHeader);
+            final int cols = GsTextUtils.tryParseInt(colsStr, 2);
+            as.setInt(PREF_LAST_USED_TABLE_SIZE, cols);
+            callback.callback(cols, isHeader);
         };
         dopt.data = availableData;
         dopt.isSoftInputVisible = false;

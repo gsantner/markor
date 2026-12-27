@@ -77,7 +77,7 @@ public class FormatRegistry {
     public final static OrgmodeTextConverter CONVERTER_ORGMODE = new OrgmodeTextConverter();
 
     // File extensions that are known not to be supported by Markor
-    private static final List<String> EXTERNAL_FILE_EXTENSIONS = Collections.singletonList(".pdf");
+    private static final List<String> EXTERNAL_FILE_EXTENSIONS = Collections.emptyList();
 
     public static class Format {
         public final @StringRes int format, name;

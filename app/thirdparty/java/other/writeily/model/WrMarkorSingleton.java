@@ -89,8 +89,9 @@ public class WrMarkorSingleton {
     }
 
     public boolean deleteFile(final File file, final Context context) {
-        if (file.isDirectory()) {
-            for (final File childFile : file.listFiles()) {
+        final File[] children = file.isDirectory() ? file.listFiles() : null;
+        if (children != null) {
+            for (final File childFile : children) {
                 deleteFile(childFile, context);
             }
         }
