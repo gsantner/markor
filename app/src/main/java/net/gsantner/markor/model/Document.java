@@ -50,6 +50,7 @@ public class Document implements Serializable {
     private static final String MOD_PREF_NAME = "DOCUMENT_MOD_TIMES";
     public static final String EXTRA_DOCUMENT = "EXTRA_DOCUMENT"; // Document
     public static final String EXTRA_FILE = "EXTRA_FILE"; // java.io.File
+    public static final String EXTRA_FILE_PATH = "EXTRA_FILE_PATH"; // String, absolute path. Used where Serializable extras may get lost (e.g. widget fill-in intents)
     public static final String EXTRA_FILE_LINE_NUMBER = "EXTRA_FILE_LINE_NUMBER"; // int
     public static final String EXTRA_DO_PREVIEW = "EXTRA_DO_PREVIEW";
     public static final String EXTRA_SHOW_IN_FILEBROWSER = "EXTRA_SHOW_IN_FILEBROWSER";

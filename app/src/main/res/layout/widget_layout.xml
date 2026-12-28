@@ -39,6 +39,35 @@
             android:textStyle="bold" />
     </LinearLayout>
 
+    <RelativeLayout
+        android:id="@+id/widget_list_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/widget_header"
+        android:background="@color/background">
+
+        <TextView
+            android:id="@+id/widget_empty_hint"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:paddingLeft="@dimen/activity_horizontal_margin"
+            android:paddingRight="@dimen/activity_horizontal_margin"
+            android:textColor="@color/light_grey"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <ListView
+            android:id="@+id/widget_notes_list"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="start"
+            android:background="@color/background"
+            android:divider="@color/grey"
+            android:dividerHeight="0.5dp" />
+    </RelativeLayout>
+
+    <!-- Buttons must be declared last: some launchers (e.g. HyperOS) ignore elevation for touch targeting and use declaration order -->
     <ImageButton
         android:id="@+id/widget_main"
         android:layout_width="40dp"
@@ -97,32 +126,4 @@
         android:elevation="2dp"
         android:src="@drawable/ic_lightning_black_24dp"
         app:tint="@color/white" />
-
-    <RelativeLayout
-        android:id="@+id/widget_list_container"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/widget_header"
-        android:background="@color/background">
-
-        <TextView
-            android:id="@+id/widget_empty_hint"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:gravity="center"
-            android:paddingLeft="@dimen/activity_horizontal_margin"
-            android:paddingRight="@dimen/activity_horizontal_margin"
-            android:textColor="@color/light_grey"
-            android:textSize="24sp"
-            android:textStyle="bold" />
-
-        <ListView
-            android:id="@+id/widget_notes_list"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_gravity="start"
-            android:background="@color/background"
-            android:divider="@color/grey"
-            android:dividerHeight="0.5dp" />
-    </RelativeLayout>
 </RelativeLayout>
