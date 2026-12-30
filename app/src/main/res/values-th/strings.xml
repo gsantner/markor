@@ -16,7 +16,13 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="delete">Delete</string>
     <string name="appearance"></string>
     <string name="rename">เปลี่ยนชื่อ</string>
+    <string name="create_folder">สร้างโฟลเดอร์</string>
+    <string name="files">ไฟล์</string>
+    <string name="theme">ธีม</string>
     <string name="name">ชื่อเรื่อง</string>
     <string name="deleteme____1">ชื่อเรื่อง</string>
     <string name="resources">แหล่งข้อมูล</string>
+    <string name="translate">แปลภาษา</string>
+    <string name="join_community">เข้าร่วมคอมมูนิตี้</string>
+    <string name="help_translating_this_app">แปลแอปนี้เป็นภาษาอื่นๆ</string>
 </resources>
