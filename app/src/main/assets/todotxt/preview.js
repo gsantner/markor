@@ -100,10 +100,12 @@
             }
         },
 
-        updateRows(expectedRevision, nextRevision, html) {
+        updateRows(expectedRevision, nextRevision, html, rtl) {
             if (expectedRevision !== revision) {
                 return false;
             }
+            document.body.style.direction = rtl ? "rtl" : "ltr";
+            document.body.style.textAlign = rtl ? "right" : "left";
             if (html === null) {
                 return true;
             }

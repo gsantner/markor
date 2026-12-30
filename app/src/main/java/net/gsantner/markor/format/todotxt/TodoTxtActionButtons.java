@@ -89,7 +89,8 @@ public class TodoTxtActionButtons extends ActionButtonBase {
         _previewRevision = revision;
         _previewText = text;
         final String update = "window.markorTodo && window.markorTodo.updateRows("
-                + JSONObject.quote(previous) + "," + JSONObject.quote(revision) + "," + (rows == null ? "null" : JSONObject.quote(rows)) + ")";
+                + JSONObject.quote(previous) + "," + JSONObject.quote(revision) + "," + (rows == null ? "null" : JSONObject.quote(rows))
+                + "," + _appSettings.getDocumentRtlEnabled(_document.path) + ")";
         webView.evaluateJavascript(update, result -> {
             if (!"true".equals(result) && revision.equals(_previewRevision) && _webView == webView && fragment.isPreviewing(this)) {
                 final Activity activity = getActivity();
