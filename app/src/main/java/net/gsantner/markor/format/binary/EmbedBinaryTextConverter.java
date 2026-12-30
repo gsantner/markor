@@ -8,11 +8,19 @@ package net.gsantner.markor.format.binary;
 
 import android.app.Activity;
 import android.content.Context;
+import android.util.Base64;
+import android.util.Log;
 import android.util.Pair;
+import android.webkit.MimeTypeMap;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
 
 import net.gsantner.markor.R;
 import net.gsantner.markor.format.TextConverterBase;
 import net.gsantner.markor.format.markdown.MarkdownTextConverter;
+import net.gsantner.markor.model.Document;
 import net.gsantner.opoc.format.GsSimplePlaylistParser;
 import net.gsantner.opoc.util.GsContextUtils;
 import net.gsantner.opoc.util.GsFileUtils;
@@ -28,6 +36,7 @@ public class EmbedBinaryTextConverter extends TextConverterBase {
     private static final List<String> EXT_AUDIO = Arrays.asList(".mp3", ".ogg", ".flac", ".opus", ".oga", ".wma", ".m4a", ".aac", ".wav", ".amr", ".mid", ".midi", ".pcm");
     private static final List<String> EXT_IMAGE = Arrays.asList(".jpg", ".jpeg", ".png", ".bmp", ".gif", ".webp", ".heic", ".heif", ".avif");
     private static final List<String> EXT_VIDEO = Arrays.asList(".webm", ".mp4", ".mpeg4", ".mpeg", ".mpg", ".mkv", ".3gp", ".ts", ".m4v");
+    private static final List<String> EXT_PDF = Arrays.asList(".pdf");
 
     public static final String EXT_MATCHES_M3U_PLAYLIST = "(?i).m3u8?";
     public static final String EXT_IMAGE_TEXTUAL = "(?i).svg";
@@ -44,6 +53,7 @@ public class EmbedBinaryTextConverter extends TextConverterBase {
         EXT.addAll(EXT_IMAGE);
         EXT.addAll(EXT_VIDEO);
         EXT.addAll(EXT_AUDIO);
+        EXT.addAll(EXT_PDF);
     }
 
     //########################
@@ -152,6 +162,45 @@ public class EmbedBinaryTextConverter extends TextConverterBase {
 
         converted += HTML101_BODY_END;
         return putContentIntoTemplate(context, converted, lightMode, file, onLoadJs, head);
+    }
+
+    @Override
+    public void convertMarkupShowInWebView(final Document document, final String content, final Activity context, final WebView webView, final boolean lightMode, final boolean lineNum) {
+        if (document.file != null && GsFileUtils.getFilenameExtension(document.file).equalsIgnoreCase(".pdf")) {
+            try {
+                final byte[] pdfBytes = GsFileUtils.readBinaryFile(document.file);
+                final String base64 = Base64.encodeToString(pdfBytes, Base64.NO_WRAP);
+                final String viewer_html = GsFileUtils.readCloseTextStream(context.getAssets().open("pdfjs/web/viewer.html")).replace("Content-Security-Policy", "");
+                webView.setWebViewClient(new WebViewClient() {
+                    @Override
+                    public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+                        try { // Make webview think it's loading over http, less problematic with CSP. However, remap the http request to actual assets file
+                            String path = request.getUrl().toString().replace("http://markor.dummy", "file:///android_asset");
+                            String assetPath = path.replace("file:///android_asset/", "");
+                            String mimeType = MimeTypeMap.getSingleton().getMimeTypeFromExtension(android.webkit.MimeTypeMap.getFileExtensionFromUrl(path));
+                            mimeType = mimeType == null ? "application/octet-stream" : mimeType;
+                            byte[] data = GsFileUtils.readCloseBinaryStream(context.getAssets().open(assetPath));
+                            return new WebResourceResponse(mimeType, "UTF-8", new java.io.ByteArrayInputStream(data));
+                        } catch (Exception ignored) {
+                        }
+                        return null;
+                    }
+
+                    @Override
+                    public void onPageFinished(WebView webview, String url) {
+                        super.onPageFinished(webview, url); // Wait till pdfjs is properly loaded then inject pdf as base64 - this way no web file:/// access to PDF is required
+                        if (url.startsWith("http://markor.dummy/pdfjs/web/")) {
+                            webview.evaluateJavascript("(function(){var retries=0;function tryInit(){if(typeof PDFViewerApplication==='undefined'){if(retries++<20)setTimeout(tryInit,100);return}var b=Uint8Array.from(atob('" + base64 + "'),function(c){return c.charCodeAt(0)});PDFViewerApplication.open({data:b,filename:'document.pdf'});document.getElementById('printButton').style.display='none';document.getElementById('secondaryPrint').style.display='none';document.getElementById('downloadButton').style.display='none';document.getElementById('secondaryDownload').style.display='none';}tryInit();})()", null);
+                        }
+                    }
+                });
+                webView.loadDataWithBaseURL("http://markor.dummy/pdfjs/web/", viewer_html, "text/html", "UTF-8", null);
+            } catch (Exception e) {
+                Log.e(getClass().getName(), "PDF Viewer exception ", e);
+            }
+        } else {
+            super.convertMarkupShowInWebView(document, content, context, webView, lightMode, lineNum);
+        }
     }
 
     @Override

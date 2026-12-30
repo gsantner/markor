@@ -40,6 +40,7 @@ import net.gsantner.opoc.wrapper.GsCallback;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.NavigableSet;
@@ -681,7 +682,8 @@ public abstract class SyntaxHighlighterBase {
     }
 
     public SyntaxHighlighterBase clearAdditional(final Collection<SpanGroup> additionalSpans) {
-        _groups.removeAll(additionalSpans);
+        // Use a set for the lookup, a search can add one span for every character of the document
+        _groups.removeAll(new HashSet<>(additionalSpans));
         return this;
     }
 

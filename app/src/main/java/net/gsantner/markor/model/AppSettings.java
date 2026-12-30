@@ -30,6 +30,7 @@ import net.gsantner.markor.activity.MarkorBaseActivity;
 import net.gsantner.markor.format.FormatRegistry;
 import net.gsantner.markor.util.MarkorContextUtils;
 import net.gsantner.markor.util.ShortcutUtils;
+import other.writeily.widget.WrMarkorWidgetProvider;
 import net.gsantner.opoc.format.GsTextUtils;
 import net.gsantner.opoc.frontend.filebrowser.GsFileBrowserListAdapter;
 import net.gsantner.opoc.model.GsSharedPreferencesPropertyBackend;
@@ -364,7 +365,7 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
     }
 
     public boolean isEditorStartOnBotttom() {
-        return getBool(R.string.pref_key__editor_start_editing_on_bottom, true);
+        return getBool(R.string.pref_key__editor_start_editing_on_bottom, false);
     }
 
     public boolean isEditorStartEditingInCenter() {
@@ -438,6 +439,7 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
     private static final String PREF_PREFIX_TODO_DONE_NAME = "PREF_PREFIX_TODO_DONE_NAME";
     private static final String PREF_PREFIX_LINE_NUM_STATE = "PREF_PREFIX_LINE_NUM_STATE";
     private static final String PREF_PREFIX_VIEW_FONT_SIZE = "PREF_PREFIX_VIEW_FONT_SIZE";
+    private static final String PREF_PREFIX_RTL_STATE = "PREF_PREFIX_RTL_STATE";
 
     public void setLastTodoDoneName(final String path, final String name) {
         if (fexists(path)) {
@@ -589,6 +591,21 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
         }
     }
 
+    public void setDocumentRtlEnabled(final String path, final boolean enabled) {
+        if (fexists(path)) {
+            setBool(PREF_PREFIX_RTL_STATE + path, enabled);
+        }
+    }
+
+    public boolean getDocumentRtlEnabled(final String path) {
+        final boolean _default = isRenderRtl();
+        if (!fexists(path)) {
+            return _default;
+        } else {
+            return getBool(PREF_PREFIX_RTL_STATE + path, _default);
+        }
+    }
+
     public void setDocumentFontSize(final String path, final int size) {
         if (fexists(path)) {
             setInt(PREF_PREFIX_FONT_SIZE + path, size);
@@ -658,17 +675,49 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
         limitListTo(v, 20, true);
         setStringList(R.string.pref_key__recent_documents, v, _prefApp);
         setPopularDocuments(getPopularDocumentsSorted());
+        ShortcutUtils.setShortcuts(_context);
+        WrMarkorWidgetProvider.updateLauncherWidgets();
     }
 
     public ArrayList<String> getRecentDocuments() {
         final ArrayList<String> list = getStringList(R.string.pref_key__recent_documents);
-        for (int i = 0; i < list.size(); i++) {
-            if (!new File(list.get(i)).isFile()) {
+        for (int i = list.size() - 1; i >= 0; i--) {
+            final File file = new File(list.get(i));
+            if (!file.isFile() || hasStaleRecentName(file, list)) {
                 list.remove(i);
-                i--;
             }
         }
         return list;
+    }
+
+    private static boolean hasStaleRecentName(final File file, final List<String> recentPaths) {
+        final File parent = file.getParentFile();
+        if (parent == null) {
+            return false;
+        }
+        final String name = file.getName();
+        List<String> names = null;
+        for (final String path : recentPaths) {
+            final File other = new File(path);
+            final String otherName = other.getName();
+            if (!name.equals(otherName) && name.equalsIgnoreCase(otherName) && parent.equals(other.getParentFile())) {
+                // Compare directory entries because both spellings can resolve to the same file.
+                if (names == null) {
+                    final String[] entries = parent.list((dir, entry) -> name.equalsIgnoreCase(entry));
+                    if (entries == null) {
+                        return false;
+                    }
+                    names = Arrays.asList(entries);
+                    if (names.contains(name)) {
+                        return false;
+                    }
+                }
+                if (names.contains(otherName)) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     public ArrayList<File> getAsFileList(List<String> list) {
@@ -695,7 +744,7 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
     }
 
     public Set<File> getRecentFiles() {
-        return getFileSet(getStringList(R.string.pref_key__recent_documents));
+        return getFileSet(getRecentDocuments());
     }
 
     public Set<File> getPopularFiles() {
