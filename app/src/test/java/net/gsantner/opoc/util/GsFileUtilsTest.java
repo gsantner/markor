@@ -8,6 +8,7 @@
 package net.gsantner.opoc.util;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Rule;
@@ -120,4 +121,13 @@ public class GsFileUtilsTest {
                 image, textTwo, textTen);
     }
 
+    @Test
+    public void isChildFindsFilesAtAnyDepth() {
+        final File parent = new File("/storage/Documents/lists");
+        assertTrue(GsFileUtils.isChild(parent, new File("/storage/Documents/lists/todo.txt")));
+        assertTrue(GsFileUtils.isChild(parent, new File("/storage/Documents/lists/work/todo.txt")));
+        assertFalse(GsFileUtils.isChild(parent, parent));
+        assertFalse(GsFileUtils.isChild(parent, new File("/storage/Documents")));
+        assertFalse(GsFileUtils.isChild(parent, new File("/storage/Documents/lists2/todo.txt")));
+    }
 }
