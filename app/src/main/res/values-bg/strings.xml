@@ -38,6 +38,8 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="share_to_arrow" tools:ignore="TypographyEllipsis">Споделян до&#8230;</string>
     <string name="share">Споделяне</string>
     <string name="search">Търсене</string>
+    <string name="previous_match">Предишно съответствие</string>
+    <string name="next_match">Следващо съответствие</string>
     <string name="display_converted_markup">Показване на преобразуваната маркировка</string>
     <string name="editor">Редактор</string>
     <string name="folders">Папки</string>
@@ -58,6 +60,8 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="last_modified_witharg">Последна промяна: %s</string>
     <string name="last_modified">Последна промяна</string>
     <string name="select_this_folder">Изберете тази папка</string>
+    <string name="show_dotfiles">Показване на скритите файлове</string>
+    <string name="hide_dotfiles">Скриване на скритите файлове</string>
     <string name="select">Изберете</string>
     <string name="select_all">Изберете всичко</string>
     <string name="create">Създаване</string>
@@ -115,6 +119,8 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="add_task">Добавяне на задача</string>
     <string name="add_x_witharg">Добавяне на %s</string>
     <string name="document_to_be_loaded_and_saved_as_witharg">Документът трябва да бъде зареден и запазен като %s</string>
+    <string name="save_or_not">Искате ли да запазите промените, които сте направили?</string>
+    <string name="reload_or_not">Искате ли да отмените промените и да презаредите?</string>
     <string name="refresh">Опресняване</string>
     <string name="create_shortcut">Създаване на пряк път</string>
     <string name="tried_to_create_shortcut_for_this_notice">Опитахте се да създадете пряк път към началния екран. Имайте предвид, че някои стартиращи програми може да не поддържат тази функция.</string>
@@ -122,6 +128,7 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="file_not_in_current_folder_do_copy__appspecific">Файлът не се намира в текущата папка. Искате ли да го копирате в текущата папка? Това ще презапише всички съществуващи файлове със същото име.</string>
     <string name="files_and_folders">Файлове и папки</string>
     <string name="document_browser">Разглеждане на документ</string>
+    <string name="file_browser">Файлов браузър</string>
     <string name="set_due_date">Задаване на краен срок</string>
     <string name="insert_replace_date">Вмъкване на дата</string>
     <string name="create_note" needed="false">Създаване на бележка</string>
@@ -136,7 +143,14 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="app_wide">В цялото приложение</string>
     <string name="main_view">Основен изглед</string>
     <string name="overall_theme_used_in_app">Цялостната тема, използвана в приложението</string>
+    <string name="flat_top_bottom_bars">Изчистени горна и долна лента</string>
+    <string name="flat_top_bottom_bars_description">Използване на цвета на фона на приложението за горната и долната лента</string>
+    <string name="show_tab_titles">Показване на имената на разделите</string>
+    <string name="show_tab_titles_description">Показване на текстови надписи в основната долна лента</string>
+    <string name="file_browser_divider_lines">Разделителни линии във файловия изглед</string>
+    <string name="file_browser_divider_lines_description">Показване на разделителни линии между елементите във файловия изглед</string>
     <string name="remember_last_directory">Запомни последната директория</string>
+    <string name="syntax_highlighting">Подчертаване на синтаксиса</string>
     <string name="highlighting_delay">Подчертаване на забавяне</string>
     <string name="highlighting_delay_lower_value_more_battery_drain_description__appspecific">Забавяне в милисекунди за обновяване на маркирането. По-ниска стойност ще започне маркирането по-рано, но ще изтощи батерията ви и може да забави приложението на по-стари устройства.</string>
     <string name="highlighting_enabled_or_not__appspecific">Контролирайте дали въведеният текст да бъде маркиран или не</string>
@@ -174,7 +188,23 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="sort_tasks_by_selected_order">Сортиране на задачи по избран ред</string>
     <string name="special_key">Специален клавиш</string>
     <string name="asciidoc_special_key">Специално AsciiDoc съдържание</string>
+    <string name="key_page_up">Страница нагоре (Страница нагоре)</string>
+    <string name="key_page_down">Страница надолу (Страница надолу)</string>
+    <string name="key_pos_1">Начало на реда (Начало)</string>
+    <string name="key_pos_end">Край на реда (Край)</string>
+    <string name="key_pos_1_document">Начало на документа (Alt + ↑)</string>
+    <string name="key_pos_end_document">Край на документа (Alt + ↓)</string>
+    <string name="jump_to_cursor">Преход към курсора</string>
+    <string name="duplicate_hotkey">Дублиране (Ctrl + D)</string>
+    <string name="move_text_one_line_up">Преместване на реда нагоре (Ctrl + ↑)</string>
+    <string name="move_text_one_line_down">Преместване на реда надолу + ↓)</string>
+    <string name="go_to_line_hotkey">Отиди на ред (Ctrl + G)</string>
+    <string name="start_new_line_below">Започване на нов ред (Shift + Enter)</string>
+    <string name="select_current_line">Избиране на текущ ред (Ctrl + L)</string>
+    <string name="select_lines_hotkey">Изберане на редове (Ctrl + Alt + L)</string>
     <string name="key_ctrl_a">Избери всички (Ctrl+A)</string>
+    <string name="key_tab">Раздел (Раздел)</string>
+    <string name="zero_width_space">Интервал с нулева ширина (&amp;amp#8203;)</string>
     <string name="em_space">Em интервал (&amp;emsp;)</string>
     <string name="start_on_bottom">Започнете отдолу</string>
     <string name="start_on_bottom_when_loading_document">При зареждане на документ, позиционирайте курсора в края му</string>
@@ -202,6 +232,7 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="center_text">Центриране на текста</string>
     <string name="edit_text_in_center_of_screen">Редактиране на текст в центъра на екрана</string>
     <string name="clipboard">Клипборд</string>
+    <string name="link_copied">Линкът е копиран!</string>
     <string name="select_existing_document">Изберете съществуващ документ</string>
     <string name="select_create_document">Изберете или създайте документ</string>
     <string name="select_create_folder">Изберете или създайте папка</string>
@@ -263,9 +294,234 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="enter_or_select_format">Въведете или изберете формат</string>
     <string name="pick_date">Изберете дата</string>
     <string name="pick_time">Изберете време</string>
+    <string name="get_format_instead_date_or_time">Получаване на формат вместо дата или час</string>
+    <string name="use_current_date_and_time">Използване на текущата дата &amp; час</string>
+    <string name="result">Резултат</string>
+    <string name="just_time">Само време</string>
+    <string name="just_date">Само дата</string>
+    <string name="last_used">Последно използвано</string>
+    <string name="my_note">моята_бележка</string>
     <string name="close">Затвори</string>
-    <string name="select_lines_sample">e.g. 1:2, 1:, :2, :, 1</string>
+    <string name="cancel">Отказ</string>
+    <string name="app_start_tab">Раздел стартиране на приложение</string>
+    <string name="tab_to_select_at_start">Раздел за избор при стартиране на приложение</string>
+    <string name="swipe_to_change_mode">Плъзнете, за да промените режима</string>
+    <string name="swipe_to_change_to_edit_or_view_mode">Плъзнете, за да преминете към режим на редактиране или преглед (противоположно на текущия режим)</string>
+    <string name="folder_first">Първо папката</string>
+    <string name="go_to">Отидете на</string>
+    <string name="go_to_line">Отидете на определен ред</string>
+    <string name="select_lines">Изберете редове</string>
+    <string name="current_line">Текущ ред</string>
+    <string name="select_lines_sample">например 1:2, 1:, :2, :, 1</string>
+    <string name="line_number">Номер на ред</string>
+    <string name="appdata_public">AppData (публично)</string>
+    <string name="appdata_private">AppData (частно)</string>
     <string name="appdata_sdcard">AppData (SD карта)</string>
+    <string name="internal_storage">Вътрешно хранилище</string>
+    <string name="open_the_document_from_main_view">Можете да отворите документа от основния изглед в долната част, от файловия браузър или от стартовата лента. Има и опция за добавяне на текст, споделен в Markor.</string>
+    <string name="notebook_is_the_home_of_your_files">„Бележник“ е папката, която Markor зарежда във файловия браузър, когато приложението се стартира. Това е началната папка на вашите файлове.</string>
+    <string name="quicknote_is_the_fastest_option_to_write_down_notes">QuickNote е най-бързият вариант за водене на бележки. Това е файл във формат Markdown с местоположение по подразбиране &gt;Notebook/QuickNote.md&lt;, можете да зададете персонализиран път до файла в настройките.</string>
+    <string name="todo_is_the_easiest_way_">Управлявайте задачите си с ToDo. Това е файл във формат todo.txt, чието местоположение по подразбиране е &gt;Notebook/todo.txt&lt;;; можете да зададете персонализиран път към файла в настройките.</string>
+    <string name="black">Черно</string>
+    <string name="white">Бяло</string>
+    <string name="view">Преглед</string>
+    <string name="view_mode">Режим на преглед</string>
+    <string name="edit_mode">Режим на редактиране</string>
+    <string name="mount_storage">Свързване на хранилището</string>
+    <string name="application_needs_access_to_storage_mount_it">За достъп до това хранилище е необходимо разрешение. Свържете хранилището, за да предоставите достъп. Потвърдете този диалогов прозорец, за да се отвори изскачащ прозорец. Изберете хранилището и натиснете „Избор“.</string>
+    <string name="share_into">Споделяне към</string>
     <string name="favourite">Предпочитан</string>
+    <string name="favourites">Предпочитани</string>
+    <string name="please_wait">Моля, изчакайте</string>
+    <string name="loading_large_file_may_take_a_moment_witharg">Отварянето на голям файл (%s) може да отнеме известно време.</string>
+    <string name="app_start_folder">Папка при стартиране на приложението</string>
+    <string name="tab_width">Ширина на табулацията</string>
+    <string name="amount_of_space_for_tab">Брой интервали, с които да се визуализира табулацията</string>
+    <string name="selected_file_may_be_a_textfile_want_to_open_in_editor">Избраният файл може да е обикновен текстов файл. Искате ли да го отворите в редактора или в друго приложение?
+
+Не опитвайте да отваряте двоични файлове. Ако не сте сигурни, отворете файла с друго приложение.</string>
+    <string name="list_in_recent_files">Показване в последните файлове</string>
+    <string name="reload">Зареждане отново</string>
+    <string name="wrap_words">Пренасяне на думите</string>
+    <string name="line_numbers">Номера на редовете</string>
+    <string name="soft_break_if_not_fit_to_width_else_enable_horizontal_scrolling">Пренасяне на текста на нов ред, ако не се побира по ширината на екрана. В противен случай се включва хоризонтално превъртане.</string>
+    <string name="recursive_search_in_location">Търсене във всички подпапки на %s</string>
+    <string name="always_open_with_this_app">Винаги отваряне с това приложение</string>
+    <string name="always_open_files_with_this_app_when_list_contains_file_extension">Винаги отваряне на файловете с това приложение, когато списъкът съдържа файловото разширение. Например използвайте „None, .html, .css, .js“, ако искате да редактирате уеб файлове и файлове без разширение.</string>
+    <string name="open_file_with">Отваряне на файла с</string>
     <string name="rotate">Завъртане</string>
+    <string name="template">Шаблон</string>
+    <string name="send_debug_log">Изпращане на дневника за отстраняване на грешки</string>
+    <string name="print_pdf">Печат / PDF</string>
+    <string name="bigger_headings">По-големи заглавия</string>
+    <string name="increase_text_size_of_headings_according_to_level">Увеличаване на размера на заглавията според нивото (# h1, ## h2, ### h3…)</string>
+    <string name="current">Текущо</string>
+    <string name="record_audio">Запис на звук</string>
+    <string name="attach">Прикачване</string>
+    <string name="attachment">Прикачен файл</string>
+    <string name="copy_file">Копиране на файл</string>
+    <string name="page">Страница</string>
+    <string name="experimental_features">Експериментални функции</string>
+    <string name="tools">Инструменти</string>
+    <string name="reading">Четене</string>
+    <string name="read">Прочитане</string>
+    <string name="table">Таблица</string>
+    <string name="how_much_columns_press_table_button_long_to_start_table">Колко колони? Натиснете продължително бутона за таблица, за да започнете таблица (да вмъкнете заглавен ред), или кратко, за да добавите ред.</string>
+    <string name="example_of_a_markdown_table">Пример за таблица в Markdown</string>
+    <string name="delete_lines">Изтриване на редове</string>
+    <string name="duplicate_lines">Дублиране на редове</string>
+    <string name="unordered_list">Неподреден списък</string>
+    <string name="ordered_list">Подреден списък</string>
+    <string name="check_list">Списък с отметки</string>
+    <string name="open_link">Отваряне на връзка</string>
+    <string name="common_color_picker">Избор на цвят</string>
+    <string name="date_and_time">Дата и час</string>
+    <string name="jump_to_bottom">Преминаване в края</string>
+    <string name="quote">Цитат</string>
+    <string name="heading">Заглавие</string>
+    <string name="heading_1">Заглавие 1</string>
+    <string name="heading_2">Заглавие 2</string>
+    <string name="heading_3">Заглавие 3</string>
+    <string name="heading_4">Заглавие 4</string>
+    <string name="heading_5">Заглавие 5</string>
+    <string name="heading_6">Заглавие 6</string>
+    <string name="bold">Получер</string>
+    <string name="italic">Курсив</string>
+    <string name="highlighted">Маркиран</string>
+    <string name="strikeout">Зачеркнат</string>
+    <string name="inline_code">Код в реда</string>
+    <string name="horizontal_line">Хоризонтална линия</string>
+    <string name="toggle_done">Превключване на изпълнението</string>
+    <string name="link_color">Цвят на връзката</string>
+    <string name="add_context">Добавяне на контекст</string>
+    <string name="add_project">Добавяне на проект</string>
+    <string name="archive_completed_tasks">Архивиране на изпълнените задачи</string>
+    <string name="overline">Надчертаване</string>
+    <string name="superscript">Горен индекс</string>
+    <string name="subscript">Долен индекс</string>
+    <string name="create_new_file_or_folder">Създаване на нов файл или папка</string>
+    <string name="choose_format">Избор на формат</string>
+    <string name="clear_selection">Изчистване на избора</string>
+    <string name="selected">Избрано</string>
+    <string name="back">Назад</string>
+    <string name="expand_collapse">Разгъване / Свиване</string>
+    <string name="essential">Основни</string>
+    <string name="append_human_readable_uuid_to_new_tasks">Добавяне на четим UUID към новите задачи</string>
+    <string name="action_order">Ред на действията</string>
+    <string name="show_bottom_action_bar">Показване на долната лента с действия</string>
+    <string name="toggle_action_visibility">Превключване на видимостта на действието</string>
+    <string name="load_default_settings">Зареждане на настройките по подразбиране</string>
+    <string name="drag">Плъзгане</string>
+    <string name="created">Създадено</string>
+    <string name="line_based_search">Търсене по редове</string>
+    <string name="no_results">Няма резултати</string>
+    <string name="bad_pattern">Невалиден шаблон</string>
+    <string name="toggle_find_replace">Превключване на търсенето и замяната</string>
+    <string name="new_line">Нов ред</string>
+    <string name="match_case">Разграничаване на главни и малки букви</string>
+    <string name="match_whole_word">Търсене на цели думи</string>
+    <string name="use_regular_expression">Използване на регулярен израз</string>
+    <string name="find_in_selection">Търсене в избраното</string>
+    <string name="preserve_case">Запазване на регистъра</string>
+    <string name="file_encryption_password">Парола за шифроване на файла</string>
+    <string name="no_password_set_cannot_encrypt_decrypt">Не е зададена парола, затова шифроването и дешифрирането са невъзможни.
+Отворете Настройки → Общи → Парола, за да зададете парола.</string>
+    <string name="encrypt_file_content">Шифроване на съдържанието на файла</string>
+    <string name="utf8_with_bom">UTF-8 с BOM</string>
+    <string name="could_not_encrypt_file_content_the_file_was_not_saved">Съдържанието на файла не може да бъде шифровано. Файлът не е запазен.</string>
+    <string name="could_not_decrypt_file_content_wrong_password_or_is_the_file_maybe_not_encrypted">Съдържанието на файла не може да бъде дешифрирано. Възможно е да сте въвели грешна парола. Сигурни ли сте, че файлът е шифрован с AES на Markor?</string>
+    <string name="password_already_set_setting_a_new_password_will_overwrite">Вече е зададена парола. Ако зададете нова, тя ще замени старата и може да загубите достъп до файловете, ако забравите новата парола.</string>
+    <string name="code_block">Кодов блок</string>
+    <string name="add_completion_date">Добавяне на дата на изпълнение</string>
+    <string name="add_completion_date_for_todos_when_marking_them_as_done">Добавяне на дата на изпълнение към задачите при отбелязването им като изпълнени</string>
+    <string name="file_description_format">Формат на описанието на файла</string>
+    <string name="file_description_format_dialog">Формат на описанието под всеки файл във файловия изглед. Следва правилата на Android SimpleDateFormat, като добавя FS за показване на размера на файла. Оставете празно, за да се използва форматът по подразбиране за езика ви.
+
+Примерен вход:
+FS yyyy MMM dd hh:mm:ss aa
+Резултат:
+30KB 2020 Mar 20 11:24:52 PM</string>
+    <string name="loading_default_value">Зареждане на стойността по подразбиране</string>
+    <string name="file_settings">Настройки на файла</string>
+    <string name="search_and_replace">Търсене / Замяна</string>
+    <string name="replace">Замяна</string>
+    <string name="search_for">Търсене на</string>
+    <string name="replace_with">Замяна с</string>
+    <string name="replace_once">Замяна (1)</string>
+    <string name="replace_all">Замяна на всички</string>
+    <string name="matches">Съвпадения</string>
+    <string name="search_replace_pattern_error_message">Грешка в шаблона за търсене или замяна.</string>
+    <string name="backup_settings">Архивиране на настройките</string>
+    <string name="restore_settings">Възстановяване на настройките</string>
+    <string name="failed_to_create_backup">Неуспешно създаване на резервно копие</string>
+    <string name="export_settings_to_json_file">Изнасяне на настройките във файл JSON</string>
+    <string name="import_settings_from_backup_json_file_on_success_the_app_is_restarted">Внасяне на настройките от резервен JSON файл. При успех приложението ще се рестартира.</string>
+    <string name="failed_to_restore_settings_from_backup">Неуспешно възстановяване на настройките от резервно копие</string>
+    <string name="newline_is_new_paragraph">Нов ред = нов абзац</string>
+    <string name="search_in_content">Търсене в съдържанието</string>
+    <string name="max_search_depth">Дълбочина на търсенето</string>
+    <string name="ignore_list">Списък за игнориране</string>
+    <string name="do_not_search_specified_files_and_folders">Да не се търси в посочените файлове и папки.
+Използвайте нов ред като разделител.
+За точно съвпадение на името на папка използвайте кавички: \"Test\".
+Или използвайте регулярен израз, например \'^[.].*\'
+Примери: ^\..*
+\"test\"
+\"Test\"
+.*secret.*
+.*BACKUP.*
+.*.ini</string>
+    <string name="regex_search">Търсене с регулярен израз</string>
+    <string name="case_sensitive">Разграничаване на главни и малки букви</string>
+    <string name="stop_search_after_first_match">Спиране на търсенето след първото съвпадение</string>
+    <string name="regex_can_not_be_compiled">Регулярният израз не може да бъде компилиран</string>
+    <string name="keep_both">Запазване и на двата</string>
+    <string name="skip">Пропускане</string>
+    <string name="overwrite">Презаписване</string>
+    <string name="keep_both_all">Запазване и на двата (за всички)</string>
+    <string name="skip_all">Пропускане на всички</string>
+    <string name="overwrite_all">Презаписване на всички</string>
+    <string name="copy_move_conflict_message">„%s“ вече съществува в %s</string>
+    <string name="additional_contexts_and_projects">Допълнителни контексти и проекти</string>
+    <string name="enter_space_seperated_contexts_and_projects_these_will">Въведете разделени с интервал контексти с @ и проекти с +. Те винаги ще се показват в диалозите за добавяне на записи в todo.txt.</string>
+    <string name="infinite">Безкрайно</string>
+    <string name="browse_by_project">Преглед по проект</string>
+    <string name="browse_by_context">Преглед по контекст</string>
+    <string name="insert_project">Вмъкване на проекти</string>
+    <string name="insert_context">Вмъкване на контексти</string>
+    <string name="browse_todo">Преглед на задачите</string>
+    <string name="browse_by_priority">Преглед по приоритет</string>
+    <string name="browse_by_due_date">Преглед по краен срок</string>
+    <string name="due_overdue">Просрочено</string>
+    <string name="due_today">Със срок днес</string>
+    <string name="due_future">Със срок в бъдеще</string>
+    <string name="completed">Изпълнено</string>
+    <string name="advanced_filtering">Разширено филтриране</string>
+    <string name="match_any">Съвпадение с който и да е критерий</string>
+    <string name="match_all">Съвпадение с всички критерии</string>
+    <string name="dynamic_notebook_root_links">Динамично търсене на основната папка на бележника</string>
+    <string name="search_dynamically_for_notebook_root">За да се отварят уики връзки, търсете динамично файла notebook.zim, за да се определи основната папка на текущия бележник. Включете тази настройка, ако използвате няколко Zim бележника или ако зададената в приложението папка не съответства на папката на вашия Zim бележник.</string>
+    <string name="share_into_format_prefix_for_text_shared">Формат/представка за текст, споделен с Markor. Следва правилата на Android SimpleDateFormat.
+
+Използвайте заместителя {{text}}, за да зададете мястото на споделения текст. Ако не е посочен, текстът се добавя, а форматът се използва като представка.</string>
+    <string name="share_into_format">Споделяне към – формат</string>
+    <string name="attachment_folder_name">Име на папката за прикачени файлове</string>
+    <string name="attachment_folder_name_desc">Подпапка в текущата папка, в която ще се записват прикачените файлове. Ако оставите полето празно, те ще се записват в текущата папка.</string>
+    <string name="auto_format">Автоматично форматиране</string>
+    <string name="insert_snippet">Вмъкване на откъс</string>
+    <string name="snippet_directory">Папка за откъси / шаблони</string>
+    <string name="error_could_not_open_file">Грешка: файлът не може да бъде отворен.</string>
+    <string name="document_error_clip">Възникна грешка: текстът е копиран в клипборда.</string>
+    <string name="wont_save_min_length">Файлове с по-малко от %d знака не се запазват автоматично, за да се предотврати загуба на данни.</string>
+    <string name="advanced_filtering_help"><![CDATA[<small><a href="https://www.github.com/gsantner/markor/discussions/1940">Синтаксис за разширено филтриране</a></small>]]></string>
+    <string name="filter">Филтър</string>
+    <string name="text_case">Регистър на буквите</string>
+    <string name="toggle_case">Смяна на регистъра (малки→ГЛАВНИ→малки)</string>
+    <string name="switch_case">Размяна на регистъра (ГлАВнИ→гЛаВнИ)</string>
+    <string name="capitalize_words">Започване на всяка дума с главна буква (бележка→Бележка)</string>
+    <string name="capitalize_sentences">Започване на всяко изречение с главна буква (бележка→Бележка)</string>
+    <string name="use_tab_to_indent">Отстъп на редовете с клавиша TAB</string>
+    <string name="static_cursor">Неподвижен курсор</string>
+    <string name="disable_cursor_blinking">Изключване на мигането на курсора</string>
+    <string name="folder_local">Локална папка</string>
 </resources>
