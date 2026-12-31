@@ -17,6 +17,9 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="appearance"></string>
     <string name="rename">เปลี่ยนชื่อ</string>
     <string name="create_folder">สร้างโฟลเดอร์</string>
+    <string name="select_folder">เลือกโฟลเดอร์</string>
+    <string name="share">แชร์</string>
+    <string name="search">ค้นหา</string>
     <string name="files">ไฟล์</string>
     <string name="theme">ธีม</string>
     <string name="name">ชื่อเรื่อง</string>
