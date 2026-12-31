@@ -127,6 +127,7 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="projects">Isenfaṛen</string>
     <string name="none">Ula yiwen</string>
     <string name="other">Wayeḍ</string>
+    <string name="empty_file">Afaylu ilem</string>
     <string name="insert_current_date_when_starting_new_task">Ger azemz amiran ticki ara tsekkred tawuri tamaynutt</string>
     <string name="tasks_with_todays_date">Tiwuriwin n wassa</string>
     <string name="rtl_rendering">Tira seg uyefus ɣer uzelmaḍ</string>
