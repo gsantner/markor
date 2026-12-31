@@ -290,6 +290,7 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="keep_existing_file">- Els fitxers i carpetes no es sobreescriuen</string>
     <string name="multiple_windows">Finestres múltiples</string>
     <string name="font">Tipus de lletra</string>
+    <string name="add_own_fonts_by_placing_them_in_notebook_fonts_folder">Afegiu les vostres pròpies fonts (.ttf, .otf) col·locant-les a la carpeta &gt;Notebook/.app/fonts&lt;.</string>
     <string name="open_new_documents_always_in_new_window">Obre sempre els documents en finestres separades. Canvieu de document utilitzant la tecla «recents» del dispositiu.</string>
     <string name="enter_or_select_format">Introduïu o seleccioneu el format</string>
     <string name="pick_date">Tria la data</string>
