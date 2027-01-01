@@ -660,6 +660,26 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
         return getBool(PREF_PREFIX_HIGHLIGHT_STATE + path, lengthOk && isHighlightingEnabled());
     }
 
+    /**
+     * Remove everything stored for a file, or for a folder and all files in it
+     */
+    public void removeDocumentSettings(final File file) {
+        final String path = GsFileUtils.getPath(file);
+        final SharedPreferences.Editor editor = _prefApp.edit();
+        for (final String key : _prefApp.getAll().keySet()) {
+            if (isDocumentSettingsKey(key, path)) {
+                editor.remove(key);
+            }
+        }
+        editor.apply();
+    }
+
+    // Keys are a PREF_PREFIX_* name directly followed by the absolute path
+    static boolean isDocumentSettingsKey(final String key, final String path) {
+        final int start = key.startsWith("PREF_PREFIX_") ? key.indexOf('/') : -1;
+        return start != -1 && (key.substring(start) + "/").startsWith(path + "/");
+    }
+
     private List<String> getPopularDocumentsSorted() {
         List<String> popular = getRecentDocuments();
         Collections.sort(popular, (o1, o2) -> Integer.compare(getInt(o1, 0, _prefCache), getInt(o2, 0, _prefCache)));
