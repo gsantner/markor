@@ -257,7 +257,7 @@ public class GsFileBrowserFragment extends GsFragmentBase<GsSharedPreferencesPro
         final File todo = _appSettings.getTodoFile();
         final File notebook = _appSettings.getNotebookDirectory();
         final List<File> androidDirs = new ArrayList<>();
-        for (final Pair<File, String> storage : _cu.getStorages(getContext(), true, true)) {
+        for (final Pair<File, String> storage : _cu.getStorages(_appSettings.getContext(), true, true)) {
             androidDirs.add(new File(storage.first, "Android"));
         }
         final Collection<File> favFiles = _dopt.favouriteFiles != null ? _dopt.favouriteFiles : Collections.emptySet();
