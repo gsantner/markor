@@ -135,3 +135,16 @@ Adobe CMap resources are covered by their own copyright but the same license:
 
 See https://github.com/adobe-type-tools/cmap-resources</small>  
 `---------------`
+  
+  
+**SIL Open Font License**  
+Version 1.1  
+
+
+* Atkinson Hyperlegible
+~° Copyright 2020 Braille Institute of America, Inc.
+
+`---------------`  
+<small>This Font Software is licensed under the SIL Open Font License, Version 1.1.
+The license text is available with a FAQ at https://openfontlicense.org</small>  
+`---------------`
