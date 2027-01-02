@@ -267,19 +267,23 @@ public class AttachLinkOrFileDialog {
 
         path = path.trim();
 
-        // use <> links to properly deal with space characters in paths
-        if (path.contains(" ")) {
+        // apply link path formatting
+        if (textFormatId == FormatRegistry.FORMAT_MARKDOWN && path.contains(" ") && !path.contains("{{ site.baseurl }}")) {
+            // use <> enquoted links to properly deal with space characters in paths
             // check for and add "<" and ">" separately to be more robust against already (partially?) escaped inputs
             if (!path.startsWith("<")) {
                 path = "<" + path;
             }
-            // the string may end on an escaped > "\>" which is allowed according to commomnark *1
-            // and is not used for closing the opened "<", so we need to add a closing ">" in that
-            // case even though the string does end with a ">"
-            // *1: https://spec.commonmark.org/0.31.2/#link-destination
+            // escaped > ("\>") does not count as closing bracket (https://spec.commonmark.org/0.31.2/#link-destination)
             if (!path.endsWith(">") || path.endsWith("\\>")) {
                 path = path + ">";
             }
+        }
+        // Workaround for non Markdown and Jekyll links - cannot deal with spaces and have other entities problems
+        else {
+            path = path.replace(" ", "%20")
+                    // Disable space encoding for Jekyll
+                    .replace("{{%20site.baseurl%20}}", "{{ site.baseurl }}");
         }
 
         String newText = getTemplateForAction(action, textFormatId)
