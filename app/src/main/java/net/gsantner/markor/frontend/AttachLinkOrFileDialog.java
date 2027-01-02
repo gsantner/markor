@@ -10,9 +10,9 @@
 package net.gsantner.markor.frontend;
 
 import android.app.Activity;
-import android.content.res.ColorStateList;
 import android.content.Context;
 import android.content.DialogInterface;
+import android.content.res.ColorStateList;
 import android.text.Editable;
 import android.view.View;
 import android.view.Window;
@@ -265,11 +265,26 @@ public class AttachLinkOrFileDialog {
     private static String formatLink(String title, String path, final int textFormatId, final InsertType action) {
         title = title.trim().replace("|", "/");
 
-        path = path.trim()
-                // Workaround for parser - cannot deal with spaces and have other entities problems
-                .replace(" ", "%20")
-                // Disable space encoding for Jekyll
-                .replace("{{%20site.baseurl%20}}", "{{ site.baseurl }}");
+        path = path.trim();
+
+        // apply link path formatting
+        if (textFormatId == FormatRegistry.FORMAT_MARKDOWN && path.contains(" ") && !path.contains("{{ site.baseurl }}")) {
+            // use <> enquoted links to properly deal with space characters in paths
+            // check for and add "<" and ">" separately to be more robust against already (partially?) escaped inputs
+            if (!path.startsWith("<")) {
+                path = "<" + path;
+            }
+            // escaped > ("\>") does not count as closing bracket (https://spec.commonmark.org/0.31.2/#link-destination)
+            if (!path.endsWith(">") || path.endsWith("\\>")) {
+                path = path + ">";
+            }
+        }
+        // Workaround for non Markdown and Jekyll links - cannot deal with spaces and have other entities problems
+        else {
+            path = path.replace(" ", "%20")
+                    // Disable space encoding for Jekyll
+                    .replace("{{%20site.baseurl%20}}", "{{ site.baseurl }}");
+        }
 
         String newText = getTemplateForAction(action, textFormatId)
                 .replace("%TITLE%", title)
@@ -500,7 +515,6 @@ public class AttachLinkOrFileDialog {
                             setFields.callback(currentFolder);
                             if (_dopt != null) {
                                 _dopt.dialogInterface.dismiss();
-                                ;
                             }
                         }
                     };
